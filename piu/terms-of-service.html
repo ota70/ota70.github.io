@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Condiciones del Servicio — PIU: Reinos en la Niebla</title>
+  <style>
+    :root {
+      --bg: #141224;
+      --card: #1e1b36;
+      --text: #f3efe6;
+      --muted: #c2bdd6;
+      --accent: #f5c451;
+      --border: #332e59;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0; font-size: 1.6rem; color: var(--accent); }
+    h2 { margin-top: 26px; font-size: 1.15rem; color: var(--accent); }
+    p, li { color: var(--text); }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .lang-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .lang-btn {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #141224;
+      border-color: var(--accent);
+    }
+    a { color: #7ec8ff; }
+    .notice {
+      background: rgba(245, 196, 81, 0.1);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 14px 0;
+    }
+    .hidden { display: none; }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>PIU: Reinos en la Niebla</h1>
+        <div class="meta">Package: <code>com.lopeses.piu</code></div>
+      </div>
+      <div class="lang-btns">
+        <button id="btn-es" class="lang-btn active" onclick="setLang('es')">Español</button>
+        <button id="btn-en" class="lang-btn" onclick="setLang('en')">English</button>
+        <button id="btn-fr" class="lang-btn" onclick="setLang('fr')">Français</button>
+        <button id="btn-ca" class="lang-btn" onclick="setLang('ca')">Català</button>
+      </div>
+    </header>
+
+    <!-- ESPAÑOL -->
+    <main id="lang-es">
+      <h2>Condiciones del Servicio</h2>
+      <p class="meta">Última actualización: diciembre de 2026</p>
+
+      <p>
+        Al descargar o utilizar la aplicación móvil <strong>PIU: Reinos en la Niebla</strong>
+        (<code>com.lopeses.piu</code>), aceptas estas Condiciones del Servicio.
+      </p>
+
+      <h2>1. Licencia de uso</h2>
+      <p>
+        Te concedemos una licencia personal, limitada, no exclusiva, intransferible y revocable para instalar y jugar
+        a <strong>PIU: Reinos en la Niebla</strong> con fines de entretenimiento personal no comercial.
+      </p>
+
+      <h2>2. Uso adecuado y marcadores globales</h2>
+      <ul>
+        <li>No está permitido manipular el juego, utilizar software de terceros para alterar tiempos o puntuaciones, ni enviar registros fraudulentos a los marcadores de <strong>Google Play Games</strong>.</li>
+        <li>Nos reservamos el derecho de ocultar o solicitar la retirada de puntuaciones que infrinjan las normas de juego limpio.</li>
+      </ul>
+
+      <h2>3. Servicios de terceros y publicidad</h2>
+      <p>
+        La aplicación es gratuita y puede mostrar anuncios a través de <strong>Google AdMob</strong>, así como ofrecer
+        marcadores globales opcionales mediante <strong>Google Play Games Services</strong>. El uso de estos servicios
+        también está sujeto a las condiciones y políticas de Google LLC. Consulta nuestra
+        <a href="privacy-policy.html">Política de Privacidad</a> para más información.
+      </p>
+
+      <h2>4. Propiedad intelectual</h2>
+      <p>
+        El código, diseño, gráficos, textos y demás elementos de la aplicación están protegidos por derechos de autor.
+        No está permitida su redistribución, ingeniería inversa ni explotación comercial sin autorización previa.
+      </p>
+
+      <h2>5. Exención de responsabilidad</h2>
+      <p>
+        El juego se ofrece «tal cual» y «según disponibilidad». Aunque trabajamos para mantenerlo estable y libre de
+        errores, no garantizamos disponibilidad ininterrumpida ni nos hacemos responsables de pérdidas de progreso local
+        derivadas de desinstalaciones, fallos del dispositivo o restablecimientos de fábrica.
+      </p>
+
+      <h2>6. Cambios en estas condiciones</h2>
+      <p>
+        Podemos actualizar estas Condiciones del Servicio ocasionalmente. Las modificaciones entrarán en vigor al
+        publicarse en esta página.
+      </p>
+
+      <h2>7. Contacto</h2>
+      <div class="notice">
+        Para cualquier consulta sobre estas Condiciones del Servicio, escríbenos a:
+        <strong>germanets.lopeses@gmail.com</strong>
+      </div>
+    </main>
+
+    <!-- ENGLISH -->
+    <main id="lang-en" class="hidden">
+      <h2>Terms of Service</h2>
+      <p class="meta">Last updated: December 2026</p>
+
+      <p>
+        By downloading or using the mobile game <strong>PIU: Realms in the Fog</strong>
+        (<code>com.lopeses.piu</code>), you agree to these Terms of Service.
+      </p>
+
+      <h2>1. License</h2>
+      <p>
+        We grant you a personal, limited, non-exclusive, non-transferable, and revocable license to install and play
+        <strong>PIU: Realms in the Fog</strong> for personal, non-commercial entertainment purposes.
+      </p>
+
+      <h2>2. Fair Play &amp; Global Leaderboards</h2>
+      <ul>
+        <li>You agree not to tamper with the app, use third-party tools to manipulate completion times or scores, or submit fraudulent entries to <strong>Google Play Games</strong> leaderboards.</li>
+        <li>We reserve the right to hide or remove scores that violate fair-play rules.</li>
+      </ul>
+
+      <h2>3. Third-Party Services &amp; Advertising</h2>
+      <p>
+        The game is free to play and may display ads served by <strong>Google AdMob</strong> and provide optional
+        global leaderboards via <strong>Google Play Games Services</strong>. Use of those services is also subject to
+        Google LLC's terms and policies. See our <a href="privacy-policy.html">Privacy Policy</a> for details.
+      </p>
+
+      <h2>4. Intellectual Property</h2>
+      <p>
+        All code, design, artwork, text, and game assets are protected by applicable copyright laws. You may not copy,
+        redistribute, reverse engineer, or commercially exploit the app without prior permission.
+      </p>
+
+      <h2>5. Disclaimer</h2>
+      <p>
+        The app is provided "as is" and "as available." While we strive to keep it reliable, we do not guarantee
+        uninterrupted availability and are not liable for loss of local progress caused by uninstallation, device
+        malfunction, or factory reset.
+      </p>
+
+      <h2>6. Changes to These Terms</h2>
+      <p>
+        We may update these Terms of Service from time to time. Changes take effect once posted on this page.
+      </p>
+
+      <h2>7. Contact</h2>
+      <div class="notice">
+        If you have questions about these Terms of Service, contact us at:
+        <strong>germanets.lopeses@gmail.com</strong>
+      </div>
+    </main>
+
+    <!-- FRANÇAIS -->
+    <main id="lang-fr" class="hidden">
+      <h2>Conditions d'Utilisation</h2>
+      <p class="meta">Dernière mise à jour : décembre 2026</p>
+
+      <p>
+        En téléchargeant ou en utilisant <strong>PIU : Royaumes dans la Brume</strong>
+        (<code>com.lopeses.piu</code>), vous acceptez les présentes Conditions d'Utilisation.
+      </p>
+
+      <h2>1. Licence d'utilisation</h2>
+      <p>
+        Nous vous accordons une licence personnelle, limitée, non exclusive, non transférable et révocable pour installer
+        et jouer à des fins de divertissement personnel et non commercial.
+      </p>
+
+      <h2>2. Fair-play et classements mondiaux</h2>
+      <ul>
+        <li>Il est interdit de modifier le jeu ou d'utiliser des outils tiers pour falsifier les temps ou scores envoyés à <strong>Google Play Jeux</strong>.</li>
+        <li>Les scores frauduleux pourront être retirés des classements.</li>
+      </ul>
+
+      <h2>3. Services tiers et publicité</h2>
+      <p>
+        Le jeu est gratuit et peut afficher des publicités via <strong>Google AdMob</strong> ainsi que des classements
+        optionnels via <strong>Google Play Jeux</strong>. Consultez notre
+        <a href="privacy-policy.html">Politique de Confidentialité</a>.
+      </p>
+
+      <h2>4. Propriété intellectuelle</h2>
+      <p>
+        Le code, les graphismes et les contenus du jeu sont protégés par le droit d'auteur. Toute redistribution ou
+        exploitation commerciale sans autorisation est interdite.
+      </p>
+
+      <h2>5. Limitation de responsabilité</h2>
+      <p>
+        Le jeu est fourni « en l'état ». Nous ne sommes pas responsables de la perte de progression locale en cas de
+        désinstallation ou de réinitialisation de l'appareil.
+      </p>
+
+      <h2>6. Modifications</h2>
+      <p>
+        Nous pouvons mettre à jour ces conditions périodiquement sur cette page.
+      </p>
+
+      <h2>7. Contact</h2>
+      <div class="notice">
+        Pour toute question, contactez-nous à : <strong>germanets.lopeses@gmail.com</strong>
+      </div>
+    </main>
+
+    <!-- CATALÀ -->
+    <main id="lang-ca" class="hidden">
+      <h2>Condicions del Servei</h2>
+      <p class="meta">Darrera actualització: desembre de 2026</p>
+
+      <p>
+        En descarregar o utilitzar l'aplicació mòbil <strong>PIU: Regnes en la Boira</strong>
+        (<code>com.lopeses.piu</code>), acceptes aquestes Condicions del Servei.
+      </p>
+
+      <h2>1. Llicència d'ús</h2>
+      <p>
+        Et concedim una llicència personal, limitada, no exclusiva, intransferible i revocable per instal·lar i jugar
+        amb finalitats d'entreteniment personal i no comercial.
+      </p>
+
+      <h2>2. Joc net i rànquings mundials</h2>
+      <ul>
+        <li>No està permès manipular el joc ni utilitzar eines de tercers per alterar temps o puntuacions als marcadors de <strong>Google Play Games</strong>.</li>
+        <li>Ens reservem el dret d'ocultar o retirar puntuacions fraudulentes.</li>
+      </ul>
+
+      <h2>3. Serveis de tercers i publicitat</h2>
+      <p>
+        El joc és gratuït i pot mostrar anuncis mitjançant <strong>Google AdMob</strong> i marcadors mundials opcionals
+        amb <strong>Google Play Games Services</strong>. Consulta la nostra
+        <a href="privacy-policy.html">Política de Privacitat</a>.
+      </p>
+
+      <h2>4. Propietat intel·lectual</h2>
+      <p>
+        El codi, disseny, gràfics i textos estan protegits per drets d'autor. No se'n permet la redistribució ni
+        l'explotació comercial sense autorització prèvia.
+      </p>
+
+      <h2>5. Exempció de responsabilitat</h2>
+      <p>
+        L'aplicació s'ofereix «tal qual». No ens fem responsables de la pèrdua de progrés local per desinstal·lació,
+        avaria o restabliment del dispositiu.
+      </p>
+
+      <h2>6. Canvis en aquestes condicions</h2>
+      <p>
+        Podem actualitzar aquestes condicions periòdicament en aquesta mateixa pàgina.
+      </p>
+
+      <h2>7. Contacte</h2>
+      <div class="notice">
+        Per a qualsevol consulta, escriu-nos a: <strong>germanets.lopeses@gmail.com</strong>
+      </div>
+    </main>
+
+    <footer>
+      &copy; 2026 PIU: Reinos en la Niebla. Todos los derechos reservados.
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      ['es', 'en', 'fr', 'ca'].forEach(function(code) {
+        document.getElementById('lang-' + code).classList.toggle('hidden', code !== lang);
+        document.getElementById('btn-' + code).classList.toggle('active', code === lang);
+      });
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>
