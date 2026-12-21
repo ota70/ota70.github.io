@@ -3,111 +3,1082 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PIU: Reinos en la Niebla — Juego de Estrategia para Android</title>
-  <meta name="description" content="Juego de estrategia táctica medieval en tiempo real para Android: 13 etapas de campaña, niebla de guerra, batallas contra IA y ranking mundial.">
-  <meta property="og:title" content="PIU: Reinos en la Niebla — Estrategia Táctica Medieval">
-  <meta property="og:description" content="Dirige tus legiones entre la niebla de guerra, supera 13 etapas únicas de campaña y desafía al Dragón Ancestral en Android.">
+  <title>PIU: Reinos en la Niebla — Estrategia Táctica Medieval para Android</title>
+  <meta name="description" content="Juego de estrategia táctica medieval en tiempo real (RTS) para Android. Campaña de 13 etapas únicas, niebla de guerra real, Batalla Libre vs IA en 6 biomas, sin pay-to-win y jugable offline.">
+  <meta property="og:title" content="PIU: Reinos en la Niebla — Medieval Tactical RTS">
+  <meta property="og:description" content="Dirige tus legiones entre la niebla de guerra, supera 13 etapas únicas y desafía al Dragón Ancestral. Gratis en Google Play.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero.jpg">
+  <link rel="icon" type="image/png" href="assets/icon.png">
   <style>
+    :root {
+      --bg: #0c0a18;
+      --bg-soft: #131026;
+      --card: #1a1632;
+      --card-hover: #211c3e;
+      --border: #2f2a54;
+      --text: #f3efe6;
+      --muted: #b8b1cd;
+      --gold: #f5c451;
+      --gold-soft: rgba(245, 196, 81, 0.14);
+      --green: #0f9d58;
+      --green-hover: #14b567;
+      --blue: #58a6ff;
+      --red: #ff6b6b;
+      --mint: #52e5a8;
+      --radius: 16px;
+      --max: 1120px;
+    }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #211c40 0%, #141224 65%);
-      color: #f3efe6;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
-    .card {
-      max-width: 580px;
-      width: 100%;
-      background: #1e1b36;
-      border: 1px solid #332e59;
-      border-radius: 18px;
-      padding: 32px 24px;
-      text-align: center;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(12, 10, 24, 0.86);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    h1 { color: #f5c451; margin: 0 0 8px; font-size: 1.75rem; }
-    p { color: #c2bdd6; line-height: 1.6; }
-    .meta { font-size: 0.85rem; color: #9a93b8; margin-bottom: 16px; }
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin: 18px 0 22px;
-      text-align: left;
-    }
-    .feat {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid #332e59;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.86rem;
-      color: #ded9ec;
-    }
-    .feat strong { color: #f5c451; display: block; margin-bottom: 2px; }
-    .play-cta {
-      display: inline-flex;
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
       gap: 10px;
-      padding: 13px 24px;
-      border-radius: 12px;
-      background: #0f9d58;
-      color: #ffffff;
       text-decoration: none;
       font-weight: 800;
       font-size: 1rem;
-      box-shadow: 0 8px 20px rgba(15, 157, 88, 0.35);
-      margin-bottom: 10px;
+      letter-spacing: 0.01em;
     }
-    .play-cta:hover { background: #12b466; }
-    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
-    a.btn {
-      display: inline-block;
-      padding: 9px 16px;
-      border-radius: 10px;
-      background: #f5c451;
-      color: #141224;
-      text-decoration: none;
-      font-weight: 700;
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(245, 196, 81, 0.45);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
       font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
     }
-    a.btn-outline {
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
       background: transparent;
-      color: #f3efe6;
-      border: 1px solid #332e59;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: #141224;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background:
+        linear-gradient(180deg, rgba(12, 10, 24, 0.55) 0%, rgba(12, 10, 24, 0.88) 72%, var(--bg) 100%),
+        url('assets/hero.jpg') center/cover no-repeat;
+    }
+    .hero-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 72px 20px 68px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 196, 81, 0.45);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 16px 0 12px;
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #fffaf0;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
+    }
+    .hero p.lead {
+      margin: 0 0 26px;
+      font-size: 1.08rem;
+      color: #e4def3;
+      max-width: 600px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      transition: transform 0.12s, background 0.15s;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-play {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(15, 157, 88, 0.35);
+    }
+    .btn-play:hover { background: var(--green-hover); }
+    .btn-gold {
+      background: var(--gold);
+      color: #141224;
+    }
+    .btn-ghost {
+      background: rgba(26, 22, 50, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--text);
+    }
+    .hero-card {
+      background: rgba(18, 15, 36, 0.86);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52);
+    }
+    .hero-card img {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 24px;
+      border: 2px solid rgba(245, 196, 81, 0.65);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .stat {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+    .stat span {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 64px 20px;
+    }
+    .section-alt {
+      background: var(--bg-soft);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 30px;
+    }
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      color: #fffaf0;
+      letter-spacing: -0.015em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Feature cards */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .card:hover {
+      border-color: rgba(245, 196, 81, 0.45);
+      background: var(--card-hover);
+    }
+    .card-icon {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--gold);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Videos */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .video-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #251f49, #100d20);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .video-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+    }
+    .play-badge {
+      position: absolute;
+      width: 58px;
+      height: 40px;
+      border-radius: 12px;
+      background: #e62117;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.1rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+    }
+    .video-lang {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(12, 10, 24, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--gold);
+    }
+    .video-soon {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 10, 24, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e2dcf3;
+    }
+    .video-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .video-body h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      color: #fffaf0;
+    }
+    .video-body p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .video-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+    .video-link:hover { text-decoration: underline; }
+
+    /* Strategy section */
+    .triangle-box {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .triangle-visual {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      text-align: center;
+    }
+    .tri-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+    .tri-pill .beats {
+      display: block;
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--mint);
+      margin-top: 2px;
+    }
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    /* Act filter tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #141224;
+    }
+
+    /* Stages grid */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .stage-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .stage-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+    }
+    .diff {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .diff-easy { background: rgba(82, 229, 168, 0.14); color: var(--mint); border: 1px solid rgba(82, 229, 168, 0.35); }
+    .diff-normal { background: rgba(88, 166, 255, 0.14); color: var(--blue); border: 1px solid rgba(88, 166, 255, 0.35); }
+    .diff-hard { background: rgba(255, 107, 107, 0.14); color: var(--red); border: 1px solid rgba(255, 107, 107, 0.35); }
+    .stage-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: #fffaf0;
+    }
+    .stage-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .stage-tip {
+      margin-top: 2px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--gold);
+      font-size: 0.82rem;
+      color: #dfd8ee;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+    .shot {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .shot:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+    .shot img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+    }
+    .shot-cap {
+      padding: 9px 11px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 4, 12, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-height: 92vh;
+      max-width: 92vw;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #090713;
+      padding: 34px 20px;
+    }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    @media (max-width: 820px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 48px 18px 46px; }
+      .triangle-box { grid-template-columns: 1fr; }
+      .nav-links a { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>⚔ PIU: Reinos en la Niebla</h1>
-    <div class="meta">Android &middot; Gratis &middot; <code>com.lopeses.piu</code></div>
-    <p>
-      Juego de estrategia táctica medieval en tiempo real para Android: dirige tus legiones entre la niebla de guerra,
-      supera las 13 etapas únicas de la campaña y compite en el ranking mundial.
-    </p>
-    <div class="features">
-      <div class="feat"><strong>🗺 13 Etapas</strong>Campaña con jefes épicos, emboscadas y secretos.</div>
-      <div class="feat"><strong>⚔ Batalla Libre</strong>6 biomas distintos y 4 niveles de dificultad IA.</div>
-      <div class="feat"><strong>🏆 Ranking Global</strong>Marcadores en Google Play Games y modo offline.</div>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/icon.png" alt="PIU">
+        <span data-i18n="brandName">PIU: Reinos en la Niebla</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#juego" data-i18n="navGame">El Juego</a>
+        <a href="#videos" data-i18n="navVideos">Vídeos</a>
+        <a href="#estrategia" data-i18n="navStrategy">Estrategia</a>
+        <a href="#niveles" data-i18n="navStages">13 Etapas</a>
+        <a href="#galeria" data-i18n="navGallery">Galería</a>
+        <div class="lang-switch" aria-label="Language">
+          <button class="lang-btn active" data-lang="es" onclick="setLang('es')">ES</button>
+          <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        </div>
+      </nav>
     </div>
-    <a class="play-cta" href="https://play.google.com/store/apps/details?id=com.lopeses.piu" target="_blank" rel="noopener">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.77 1.77 0 0 1-.61-1.337V3.151c0-.528.234-1.012.609-1.337zm11.244 11.247l2.893 2.893-11.33 6.54 8.437-9.433zm3.896-2.248l2.587 1.494c.885.511.885 1.787 0 2.298l-2.587 1.494-3.164-3.164 3.164-2.122zM6.416 1.506l11.33 6.54-2.893 2.893-8.437-9.433z"/></svg>
-      Descargar en Google Play
-    </a>
-    <p style="font-size:0.88rem; margin-top:12px;">
-      Soporte: <a href="mailto:germanets.lopeses@gmail.com" style="color:#7ec8ff;">germanets.lopeses@gmail.com</a>
-    </p>
-    <div class="actions">
-      <a class="btn" href="privacy-policy.html">Política de Privacidad</a>
-      <a class="btn btn-outline" href="terms-of-service.html">Condiciones del Servicio</a>
-      <a class="btn btn-outline" href="../index.html">&larr; Todas las apps</a>
-    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow" data-i18n="heroEyebrow">⚔ Estrategia Táctica en Tiempo Real · Android</span>
+          <h1 data-i18n="heroTitle">PIU: Reinos en la Niebla</h1>
+          <p class="lead" data-i18n="heroLead">
+            Dirige tus legiones entre la niebla de guerra, tiende emboscadas en el bosque, conquista torres de vigía y supera una campaña artesanal de 13 etapas culminada por un colosal Dragón Ancestral. Gratis, sin pay-to-win y jugable sin conexión.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.lopeses.piu" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.77 1.77 0 0 1-.61-1.337V3.151c0-.528.234-1.012.609-1.337zm11.244 11.247l2.893 2.893-11.33 6.54 8.437-9.433zm3.896-2.248l2.587 1.494c.885.511.885 1.787 0 2.298l-2.587 1.494-3.164-3.164 3.164-2.122zM6.416 1.506l11.33 6.54-2.893 2.893-8.437-9.433z"/></svg>
+              <span data-i18n="ctaPlay">Descargar en Google Play</span>
+            </a>
+            <a class="btn btn-ghost" href="#videos" data-i18n="ctaVideos">▶ Ver vídeos</a>
+            <a class="btn btn-ghost" href="#niveles" data-i18n="ctaStages">Explorar 13 etapas</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <img src="assets/icon.png" alt="PIU Icon">
+          <div style="font-weight:800;font-size:1.06rem;color:#fffaf0;" data-i18n="cardTagline">Gratis · Offline · Sin pay-to-win</div>
+          <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;"><code>com.lopeses.piu</code> · ES / EN / FR / CA</div>
+          <div class="hero-stats">
+            <div class="stat"><strong>13</strong><span data-i18n="statStages">Etapas</span></div>
+            <div class="stat"><strong>6</strong><span data-i18n="statBiomes">Biomas</span></div>
+            <div class="stat"><strong>4</strong><span data-i18n="statAi">Dificultades</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About / Features -->
+    <section class="section" id="juego">
+      <div class="section-head">
+        <h2 data-i18n="aboutTitle">Un RTS medieval pensado para el móvil</h2>
+        <p data-i18n="aboutSub">Controles táctiles directos (tocar, arrastrar rutas, doble toque para reunir el ejército y mantener pulsado para guarecer torres) con profundidad táctica real.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <span class="card-icon">🌫️</span>
+          <h3 data-i18n="feat1Title">Niebla de guerra real</h3>
+          <p data-i18n="feat1Desc">El terreno oculto esconde al enemigo. Usa el bosque para emboscar, las torres de vigía para abrir visión y atiende a las ondas de sonido.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🗺️</span>
+          <h3 data-i18n="feat2Title">Campaña artesanal (13)</h3>
+          <p data-i18n="feat2Desc">Cada mapa tiene una mecánica distinta: convoyes, puentes que colapsan, ogros con cebo, pantano maldito, volcán, laberinto a oscuras y el Dragón Ancestral.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">⚔️</span>
+          <h3 data-i18n="feat3Title">Batalla Libre vs IA</h3>
+          <p data-i18n="feat3Desc">Partidas rápidas en 6 biomas distintos (pradera, bosque denso, cumbres, pantano, semidesierto e isla) con 4 niveles de IA y tormenta de Muerte Súbita.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🏆</span>
+          <h3 data-i18n="feat4Title">Justo y competitivo</h3>
+          <p data-i18n="feat4Desc">Sin pay-to-win ni compras obligatorias. Juega sin conexión y compite en marcadores globales de Google Play Games por tiempos y estrellas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos -->
+    <section class="section-alt">
+      <div class="section" id="videos">
+        <div class="section-head">
+          <h2 data-i18n="videosTitle">Vídeos de Gameplay (ES / EN)</h2>
+          <p data-i18n="videosSub">Mira el juego en acción real en Android. Los vídeos en YouTube incluyen títulos y descripciones en español e inglés.</p>
+        </div>
+        <div class="video-grid" id="videoGrid"></div>
+      </div>
+    </section>
+
+    <!-- Strategy & Tips -->
+    <section class="section" id="estrategia">
+      <div class="section-head">
+        <h2 data-i18n="stratTitle">Estrategia y trucos para ganar</h2>
+        <p data-i18n="stratSub">Conocer el triángulo táctico, el terreno y las funciones ocultas de tus tropas marca la diferencia entre caer en una emboscada o lograr las 3 estrellas.</p>
+      </div>
+
+      <div class="triangle-box">
+        <div class="triangle-visual">
+          <div class="tri-pill">🛡 <span data-i18n="triInf">Infantería Pesada</span><span class="beats" data-i18n="triInfBeats">Vence a Caballería</span></div>
+          <div class="tri-pill">🐎 <span data-i18n="triCav">Caballería</span><span class="beats" data-i18n="triCavBeats">Arrolla a Arqueros</span></div>
+          <div class="tri-pill">🏹 <span data-i18n="triArc">Arqueros</span><span class="beats" data-i18n="triArcBeats">Castigan a Infantería</span></div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 8px;color:var(--gold);font-size:1.25rem;" data-i18n="triTitle">Domina el triángulo táctico</h3>
+          <p style="margin:0 0 12px;color:var(--muted);font-size:0.95rem;" data-i18n="triDesc">
+            Cada ejército cuenta automáticamente con tu <strong>General del Ejército</strong> (lidera la formación global e incendia torres enemigas) y tu <strong>Carromato Médico</strong> (cura y rescata escuadras heridas). Combina los 3 tipos de combate según el terreno y el reto de cada etapa.
+          </p>
+          <p style="margin:0;color:#ded8f0;font-size:0.9rem;" data-i18n="triStars">
+            <strong>Sistema de 3 estrellas:</strong> victoria de etapa, mantener vivo a tu General y recoger las 3 monedas de oro escondidas en el mapa (en el Nivel 1, la 3ª estrella consiste en interceptar a la Princesa antes de que escape).
+          </p>
+        </div>
+      </div>
+
+      <div class="tips-grid">
+        <div class="card">
+          <span class="card-icon">⛰️</span>
+          <h3 data-i18n="tip1Title">Altura = +20% de daño</h3>
+          <p data-i18n="tip1Desc">Coloca a tus Arqueros e Infantería en colinas y zonas elevadas para ganar visión y hacer un 20% más de daño a quien suba.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🏰</span>
+          <h3 data-i18n="tip2Title">Torres ×4 de resistencia</h3>
+          <p data-i18n="tip2Desc">Mantén pulsado 1 segundo sobre una torre propia para guarecer una tropa: multiplica su aguante ×4 y dispara a los asaltantes.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔥</span>
+          <h3 data-i18n="tip3Title">Incendia torres enemigas</h3>
+          <p data-i18n="tip3Desc">Acerca a tu General a una torre rival para usar su poder de incendio y expulsar a toda la guarnición defendiendo dentro.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🌲</span>
+          <h3 data-i18n="tip4Title">Sigilo y emboscada</h3>
+          <p data-i18n="tip4Desc">Las unidades dentro del bosque quedan ocultas bajo las copas. Úsalas para esperar convoyes o proteger reliquias de los halcones.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🚑</span>
+          <h3 data-i18n="tip5Title">Rescata a tus heridos</h3>
+          <p data-i18n="tip5Desc">Una escuadra derrotada no se pierde al instante: acerca el Carromato Médico antes de que termine la cuenta atrás para devolverla al combate.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">👆</span>
+          <h3 data-i18n="tip6Title">Doble toque táctico</h3>
+          <p data-i18n="tip6Desc">Haz doble toque sobre el suelo para reunir rápido a todo tu ejército en ese punto (desactivado en el laberinto del Nivel 11).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 Campaign Stages -->
+    <section class="section-alt">
+      <div class="section" id="niveles">
+        <div class="section-head">
+          <h2 data-i18n="stagesTitle">La Senda de la Cumbre · 13 Etapas</h2>
+          <p data-i18n="stagesSub">Tres actos con dificultad creciente, escenarios diseñados a mano y una pista táctica para cada misión.</p>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" data-act="all" onclick="filterAct('all')" data-i18n="actAll">Todas (13)</button>
+          <button class="tab-btn" data-act="1" onclick="filterAct('1')" data-i18n="act1">Acto I · Aldea (1–4)</button>
+          <button class="tab-btn" data-act="2" onclick="filterAct('2')" data-i18n="act2">Acto II · Valles (5–8)</button>
+          <button class="tab-btn" data-act="3" onclick="filterAct('3')" data-i18n="act3">Acto III · Montaña (9–13)</button>
+        </div>
+        <div class="stages-grid" id="stagesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section" id="galeria">
+      <div class="section-head">
+        <h2 data-i18n="galleryTitle">Capturas de pantalla</h2>
+        <p data-i18n="gallerySub">Pulsa en cualquier imagen para verla ampliada.</p>
+      </div>
+      <div class="gallery">
+        <div class="shot" onclick="openLightbox('assets/shot_02_battle.jpg')">
+          <img src="assets/shot_02_battle.jpg" alt="Battle">
+          <div class="shot-cap" data-i18n="shotBattle">Batalla táctica</div>
+        </div>
+        <div class="shot" onclick="openLightbox('assets/shot_03_campaign.jpg')">
+          <img src="assets/shot_03_campaign.jpg" alt="Campaign Map">
+          <div class="shot-cap" data-i18n="shotCampaign">Mapa de campaña</div>
+        </div>
+        <div class="shot" onclick="openLightbox('assets/shot_04_army.jpg')">
+          <img src="assets/shot_04_army.jpg" alt="Army Builder">
+          <div class="shot-cap" data-i18n="shotArmy">Configura tu ejército</div>
+        </div>
+        <div class="shot" onclick="openLightbox('assets/shot_05_troops.jpg')">
+          <img src="assets/shot_05_troops.jpg" alt="Troops Codex">
+          <div class="shot-cap" data-i18n="shotTroops">Tropas y roles</div>
+        </div>
+        <div class="shot" onclick="openLightbox('assets/shot_01_home.jpg')">
+          <img src="assets/shot_01_home.jpg" alt="Home Screen">
+          <div class="shot-cap" data-i18n="shotHome">Menú principal</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Preview">
   </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 <strong>ota70 / Lopeses Games</strong> · <span data-i18n="footerNote">Soporte:</span> <a href="mailto:germanets.lopeses@gmail.com" style="color:var(--blue);text-decoration:none;">germanets.lopeses@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="https://play.google.com/store/apps/details?id=com.lopeses.piu" target="_blank" rel="noopener">Google Play</a>
+        <a href="privacy-policy.html" data-i18n="footerPrivacy">Política de Privacidad</a>
+        <a href="terms-of-service.html" data-i18n="footerTerms">Condiciones del Servicio</a>
+        <a href="../index.html" data-i18n="footerAllApps">Todas las apps</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Vídeos de gameplay en YouTube (añade más objetos aquí si subes nuevos niveles)
+    const VIDEOS = [
+      {
+        url: "https://youtube.com/shorts/jz2Ds77MV3c",
+        thumb: "assets/shot_02_battle.jpg",
+        badge: "ES / EN · Short",
+        title: {
+          es: "Batalla Libre vs IA",
+          en: "Skirmish Battle vs AI"
+        },
+        desc: {
+          es: "Partida rápida contra la IA mostrando formaciones, niebla de guerra, torres de vigía y control táctico en tiempo real.",
+          en: "Fast skirmish match showcasing formations, fog of war, watchtowers, and live tactical control."
+        }
+      },
+      {
+        url: "https://youtube.com/shorts/Umhzs-bzwYA",
+        thumb: "assets/shot_03_campaign.jpg",
+        badge: "ES / EN · Short",
+        title: {
+          es: "Campaña · Nivel 1: Alborada en la Aldea",
+          en: "Campaign · Stage 1: Dawn in the Village"
+        },
+        desc: {
+          es: "Emboscada al carromato de suministros escoltado y persecución de la Princesa en el valle.",
+          en: "Ambushing the escorted supply wagon and chasing down the fleeing Princess in the valley."
+        }
+      },
+      {
+        url: "https://youtube.com/shorts/xI2qk6G4YmM",
+        thumb: "assets/shot_04_army.jpg",
+        badge: "ES / EN · Short",
+        title: {
+          es: "Campaña · Nivel 2: El Puente del Molino",
+          en: "Campaign · Stage 2: The Mill Bridge"
+        },
+        desc: {
+          es: "Asalto a la torre del río con un puente central que puede colapsar y un rebaño de vacas testarudas.",
+          en: "Storming the river tower across a collapsing mill bridge surrounded by stubborn cows."
+        }
+      }
+    ];
+
+    const STAGES = [
+      { n: 1, act: 1, icon: "🛒", diff: "easy",
+        es: ["Alborada en la Aldea", "Emboscada al carromato de suministros escoltado por caballería y una Princesa en el valle.", "Espera oculto en el bosque, enfoca tus tropas sobre el carro y persigue a la Princesa para la 3ª estrella."],
+        en: ["Dawn in the Village", "Ambush the supply wagon escorted by cavalry and a Princess traveling the valley road.", "Wait hidden in the woods, focus fire on the wagon, and chase the Princess for the 3rd star."] },
+      { n: 2, act: 1, icon: "🏰", diff: "easy",
+        es: ["El Puente del Molino", "Toma la torre tras el río frente a su guarnición mientras un rebaño de vacas frena el avance.", "¡Cuidado con el puente central! Puede derrumbarse y obligarte a flanquear por los vados laterales."],
+        en: ["The Mill Bridge", "Capture the tower across the river while a stubborn herd of cows slows your troops down.", "Watch the center bridge — it can collapse mid-assault and force you to flank around the river."] },
+      { n: 3, act: 1, icon: "👹", diff: "easy",
+        es: ["El Claro de los Ogros", "Dos ogros acechan en el bosque y huyen a la montaña para lanzar rocas gigantes.", "Busca vacas apartadas en la maleza: al cazarlas, su carne hace bajar a los ogros a comer."],
+        en: ["Ogres' Clearing", "Two ogres lurk in the woods and flee up the mountain to hurl giant boulders when attacked.", "Hunt cows hidden in the outer thicket to leave bait that lures the ogres back down."] },
+      { n: 4, act: 1, icon: "🛡", diff: "normal",
+        es: ["La Colina del Vigía", "Defiende la torre de la colina durante 2:00 frente a oleadas enemigas en melé.", "Guarece Arqueros en la torre (×4 aguante) y aguanta la cuenta atrás final de 10 segundos."],
+        en: ["Watchman's Hill", "Defend the hilltop tower for 2:00 against relentless melee counterattack waves.", "Garrison Archers inside the tower (×4 durability) and survive the tense final 10s countdown."] },
+      { n: 5, act: 2, icon: "💎", diff: "normal",
+        es: ["El Cáliz Robado", "Cruza pasos bloqueados, espectros glaciales, cocodrilos en el pantano y dragones para robar el Cáliz.", "Caza jabalíes cerca de los pasos para apartar a los guardianes y protege el Cáliz bajo el bosque."],
+        en: ["The Stolen Chalice", "Cross blocked passes, frost wraiths, swamp crocodiles, and dragons to steal the Royal Chalice.", "Hunt boars near the passes to lure guardians away and shield the Chalice under tree cover."] },
+      { n: 6, act: 2, icon: "🚑", diff: "hard",
+        es: ["Convoy de la Ribera", "Intercepta el Carromato Médico enemigo antes de que alcance el Pueblo del Sur.", "Al atacar la caravana saldrá una fuerte emboscada de caballería desde el sur y los flancos."],
+        en: ["Riverside Convoy", "Intercept the enemy Medical Wagon before it reaches the South Town across the river.", "Attacking the convoy triggers a fierce cavalry ambush from the south and both flanks."] },
+      { n: 7, act: 2, icon: "🌋", diff: "normal",
+        es: ["El Volcán de la Niebla", "Mantén el castillo central 60 s rodeado de lava, águilas empujadoras y 2 Demonios Infernales.", "Pasa por las Fuentes de Hielo (❄️) laterales para llevar un escudo térmico de 45 s antes de cruzar."],
+        en: ["Volcano of the Fog", "Hold the central castle for 60s amid extreme heat, giant rocs, and 2 Infernal Demons.", "Step into the side Frost Springs (❄️) for a 45s heat shield before crossing onto the volcano."] },
+      { n: 8, act: 2, icon: "🏰", diff: "normal",
+        es: ["Llanura de las Tres Torres", "Carrera simétrica en estepa abierta: quien controle las 3 torres a la vez gana.", "Usa Caballería para flanquear y no dejes torres vacías cuando el enemigo alcance 2/3."],
+        en: ["Plain of Three Towers", "Symmetric race across open steppe: first side to hold all 3 towers simultaneously wins.", "Use fast Cavalry on the flanks and watch closely whenever the enemy reaches 2/3 towers."] },
+      { n: 9, act: 3, icon: "🛡", diff: "hard",
+        es: ["El Paso del Desfiladero", "Resiste 3:00 en la alta cumbre alpina frente a guivernos y mini-volcanes de lava.", "Aprovecha la altura de la montaña de 2 niveles y guarda poderes para los últimos 15 s."],
+        en: ["The Gorge Pass", "Hold for 3:00 atop a towering 2-tier alpine peak against wyverns and lava mini-volcanoes.", "Use the high ground advantage and save your Defensive & Haste powers for the final 15s."] },
+      { n: 10, act: 3, icon: "🎯", diff: "hard",
+        es: ["Caza al Comandante", "El General enemigo (Égida Imperial) escapa hacia el castillo con 4 Lanceros acorazados.", "Activa desprendimientos (🪨), troncos (🪵) y el puente saboteable (🌉) para frenar su marcha."],
+        en: ["Hunt the Commander", "The enemy General (Imperial Aegis) marches toward the castle with 4 Armored Lancers.", "Trigger rockslides (🪨), log barricades (🪵), and the collapsible bridge (🌉) to trap him."] },
+      { n: 11, act: 3, icon: "🔥", diff: "hard",
+        es: ["El Laberinto de Ceniza", "Solo tu General entra con antorcha en un laberinto negro sin retorno a casa ni camino automático.", "Memoriza cada cruce hacia la Reliquia: al tomarla, un agujero empieza a llenar los pasillos de gas venenoso."],
+        en: ["Labyrinth of Ash", "Only your torch-bearing General enters a pitch-black maze with no auto-path or retreat button.", "Memorize every turn toward the Relic — grabbing it opens a hole flooding corridors with poison gas."] },
+      { n: 12, act: 3, icon: "🌪", diff: "hard",
+        es: ["Tormenta en los Riscos", "Grietas aleatorias expanden niebla letal por todo el mapa dejando huecos seguros cambiantes.", "Reagrupa con doble toque en los claros libres y fuerza al General rival a salir de su cobertura."],
+        en: ["Storm on the Cliffs", "Random fissures erupt across the map spreading lethal crimson mist with shifting clearings.", "Double-tap a safe pocket to regroup fast and catch the enemy General out in the open."] },
+      { n: 13, act: 3, icon: "🐉", diff: "hard",
+        es: ["La Cumbre del Dragón", "Un colosal Dragón Ancestral custodia la Reliquia final: deduce los 4 ritos en orden para abatirlo.", "Divide tropas por ambos puentes… y estate atento: existe un truco secreto musical para dormirlo."],
+        en: ["Dragon's Summit", "A colossal Ancient Dragon guards the final Relic: deduce the 4 ordered rituals to slay it.", "Split squads across both bridges — and watch closely, there's a secret musical trick to lull it to sleep."] }
+    ];
+
+    const I18N = {
+      es: {
+        brandName: "PIU: Reinos en la Niebla",
+        navGame: "El Juego", navVideos: "Vídeos", navStrategy: "Estrategia", navStages: "13 Etapas", navGallery: "Galería",
+        heroEyebrow: "⚔ Estrategia Táctica en Tiempo Real · Android",
+        heroTitle: "PIU: Reinos en la Niebla",
+        heroLead: "Dirige tus legiones entre la niebla de guerra, tiende emboscadas en el bosque, conquista torres de vigía y supera una campaña artesanal de 13 etapas culminada por un colosal Dragón Ancestral. Gratis, sin pay-to-win y jugable sin conexión.",
+        ctaPlay: "Descargar en Google Play", ctaVideos: "▶ Ver vídeos", ctaStages: "Explorar 13 etapas",
+        cardTagline: "Gratis · Offline · Sin pay-to-win",
+        statStages: "Etapas", statBiomes: "Biomas", statAi: "Dificultades",
+        aboutTitle: "Un RTS medieval pensado para el móvil",
+        aboutSub: "Controles táctiles directos (tocar, arrastrar rutas, doble toque para reunir el ejército y mantener pulsado para guarecer torres) con profundidad táctica real.",
+        feat1Title: "Niebla de guerra real", feat1Desc: "El terreno oculto esconde al enemigo. Usa el bosque para emboscar, las torres de vigía para abrir visión y atiende a las ondas de sonido.",
+        feat2Title: "Campaña artesanal (13)", feat2Desc: "Cada mapa tiene una mecánica distinta: convoyes, puentes que colapsan, ogros con cebo, pantano maldito, volcán, laberinto a oscuras y el Dragón Ancestral.",
+        feat3Title: "Batalla Libre vs IA", feat3Desc: "Partidas rápidas en 6 biomas distintos (pradera, bosque denso, cumbres, pantano, semidesierto e isla) con 4 niveles de IA y tormenta de Muerte Súbita.",
+        feat4Title: "Justo y competitivo", feat4Desc: "Sin pay-to-win ni compras obligatorias. Juega sin conexión y compite en marcadores globales de Google Play Games por tiempos y estrellas.",
+        videosTitle: "Vídeos de Gameplay (ES / EN)",
+        videosSub: "Mira el juego en acción real en Android. Los vídeos en YouTube incluyen títulos y descripciones en español e inglés.",
+        watchYt: "Ver en YouTube →", comingSoon: "Próximamente",
+        stratTitle: "Estrategia y trucos para ganar",
+        stratSub: "Conocer el triángulo táctico, el terreno y las funciones ocultas de tus tropas marca la diferencia entre caer en una emboscada o lograr las 3 estrellas.",
+        triInf: "Infantería Pesada", triInfBeats: "Vence a Caballería",
+        triCav: "Caballería", triCavBeats: "Arrolla a Arqueros",
+        triArc: "Arqueros", triArcBeats: "Castigan a Infantería",
+        triTitle: "Domina el triángulo táctico",
+        triDesc: "Cada ejército cuenta automáticamente con tu <strong>General del Ejército</strong> (lidera la formación global e incendia torres enemigas) y tu <strong>Carromato Médico</strong> (cura y rescata escuadras heridas). Combina los 3 tipos de combate según el terreno y el reto de cada etapa.",
+        triStars: "<strong>Sistema de 3 estrellas:</strong> victoria de etapa, mantener vivo a tu General y recoger las 3 monedas de oro escondidas en el mapa (en el Nivel 1, la 3ª estrella consiste en interceptar a la Princesa antes de que escape).",
+        tip1Title: "Altura = +20% de daño", tip1Desc: "Coloca a tus Arqueros e Infantería en colinas y zonas elevadas para ganar visión y hacer un 20% más de daño a quien suba.",
+        tip2Title: "Torres ×4 de resistencia", tip2Desc: "Mantén pulsado 1 segundo sobre una torre propia para guarecer una tropa: multiplica su aguante ×4 y dispara a los asaltantes.",
+        tip3Title: "Incendia torres enemigas", tip3Desc: "Acerca a tu General a una torre rival para usar su poder de incendio y expulsar a toda la guarnición defendiendo dentro.",
+        tip4Title: "Sigilo y emboscada", tip4Desc: "Las unidades dentro del bosque quedan ocultas bajo las copas. Úsalas para esperar convoyes o proteger reliquias de los halcones.",
+        tip5Title: "Rescata a tus heridos", tip5Desc: "Una escuadra derrotada no se pierde al instante: acerca el Carromato Médico antes de que termine la cuenta atrás para devolverla al combate.",
+        tip6Title: "Doble toque táctico", tip6Desc: "Haz doble toque sobre el suelo para reunir rápido a todo tu ejército en ese punto (desactivado en el laberinto del Nivel 11).",
+        stagesTitle: "La Senda de la Cumbre · 13 Etapas",
+        stagesSub: "Tres actos con dificultad creciente, escenarios diseñados a mano y una pista táctica para cada misión.",
+        actAll: "Todas (13)", act1: "Acto I · Aldea (1–4)", act2: "Acto II · Valles (5–8)", act3: "Acto III · Montaña (9–13)",
+        stageLabel: "Etapa", tipPrefix: "Pista:", diffEasy: "Fácil", diffNormal: "Normal", diffHard: "Difícil",
+        galleryTitle: "Capturas de pantalla", gallerySub: "Pulsa en cualquier imagen para verla ampliada.",
+        shotBattle: "Batalla táctica", shotCampaign: "Mapa de campaña", shotArmy: "Configura tu ejército", shotTroops: "Tropas y roles", shotHome: "Menú principal",
+        footerNote: "Soporte:", footerPrivacy: "Política de Privacidad", footerTerms: "Condiciones del Servicio", footerAllApps: "Todas las apps"
+      },
+      en: {
+        brandName: "PIU: Kingdoms in the Mist",
+        navGame: "The Game", navVideos: "Videos", navStrategy: "Strategy", navStages: "13 Stages", navGallery: "Gallery",
+        heroEyebrow: "⚔ Real-Time Tactical Strategy · Android",
+        heroTitle: "PIU: Kingdoms in the Mist",
+        heroLead: "Command your legions through true fog of war, ambush convoys in dense woods, capture watchtowers, and beat a handcrafted 13-stage campaign crowned by a colossal Ancient Dragon. Free, no pay-to-win, and offline-friendly.",
+        ctaPlay: "Download on Google Play", ctaVideos: "▶ Watch videos", ctaStages: "Explore 13 stages",
+        cardTagline: "Free · Offline · No pay-to-win",
+        statStages: "Stages", statBiomes: "Biomes", statAi: "AI Levels",
+        aboutTitle: "A medieval RTS built for mobile",
+        aboutSub: "Direct touch controls (tap, drag routes, double-tap to rally your army, and long-press to garrison towers) with genuine tactical depth.",
+        feat1Title: "True fog of war", feat1Desc: "Unseen ground conceals the enemy. Use forest cover for ambushes, watchtowers to widen sightlines, and listen for sound ripples.",
+        feat2Title: "13 handcrafted stages", feat2Desc: "Every stage introduces its own twist: convoys, collapsing bridges, baited ogres, cursed swamp, volcano, dark maze, and the Ancient Dragon.",
+        feat3Title: "Skirmish vs AI", feat3Desc: "Quick battles across 6 distinct biomes (river bridges, dense forest, mountain peaks, swamp, semi-desert, and island) with 4 AI levels and Sudden Death.",
+        feat4Title: "Fair & competitive", feat4Desc: "No pay-to-win or forced purchases. Play offline and climb global Google Play Games leaderboards for best times and stars.",
+        videosTitle: "Gameplay Videos (ES / EN)",
+        videosSub: "Watch real Android gameplay in action. YouTube videos include translated titles and descriptions in Spanish and English.",
+        watchYt: "Watch on YouTube →", comingSoon: "Coming soon",
+        stratTitle: "Strategy & Winning Tips",
+        stratSub: "Mastering the tactical triangle, elevation, and your squads' hidden tools turns ambushes into 3-star victories.",
+        triInf: "Heavy Infantry", triInfBeats: "Beats Cavalry",
+        triCav: "Cavalry", triCavBeats: "Crushes Archers",
+        triArc: "Archers", triArcBeats: "Punish Infantry",
+        triTitle: "Master the tactical triangle",
+        triDesc: "Every army automatically fields your <strong>Army General</strong> (leads global formations and can torch enemy towers) and your <strong>Medical Wagon</strong> (heals and rescues wounded squads). Mix the 3 core combat roles to fit each stage.",
+        triStars: "<strong>3-Star System:</strong> clear the stage, keep your General alive, and collect all 3 gold coins hidden on the map (on Stage 1, the 3rd star is earned by intercepting the fleeing Princess).",
+        tip1Title: "High ground = +20% damage", tip1Desc: "Hold hills and elevated terrain with Archers and Infantry for extra sight range and +20% damage against uphill attackers.",
+        tip2Title: "Towers ×4 durability", tip2Desc: "Press and hold for 1 second on an owned tower to garrison a squad inside: ×4 durability plus ranged fire against attackers.",
+        tip3Title: "Torch enemy towers", tip3Desc: "Bring your General close to an enemy watchtower to unleash his fire power and force its garrison out into the open.",
+        tip4Title: "Forest stealth", tip4Desc: "Squads inside forest tiles stay concealed under the canopy — perfect for convoy ambushes and shielding relics from hawks.",
+        tip5Title: "Rescue wounded squads", tip5Desc: "A defeated squad isn't gone immediately: move your Medical Wagon close before its countdown expires to pull it back into battle.",
+        tip6Title: "Tactical double-tap", tip6Desc: "Double-tap the ground to rally your entire army quickly to that spot (disabled inside Stage 11's dark maze).",
+        stagesTitle: "Path to the Summit · 13 Stages",
+        stagesSub: "Three escalating acts, handcrafted maps, and a tactical tip for every mission.",
+        actAll: "All (13)", act1: "Act I · Village (1–4)", act2: "Act II · Valleys (5–8)", act3: "Act III · Mountain (9–13)",
+        stageLabel: "Stage", tipPrefix: "Tip:", diffEasy: "Easy", diffNormal: "Normal", diffHard: "Hard",
+        galleryTitle: "Screenshots", gallerySub: "Click any screenshot to enlarge.",
+        shotBattle: "Tactical combat", shotCampaign: "Campaign map", shotArmy: "Build your army", shotTroops: "Troops & roles", shotHome: "Main menu",
+        footerNote: "Support:", footerPrivacy: "Privacy Policy", footerTerms: "Terms of Service", footerAllApps: "All apps"
+      }
+    };
+
+    let currentLang = "es";
+    let currentAct = "all";
+
+    function renderVideos() {
+      const t = I18N[currentLang];
+      const grid = document.getElementById("videoGrid");
+      grid.innerHTML = VIDEOS.map(v => {
+        const hasUrl = Boolean(v.url);
+        const media = hasUrl
+          ? `<a class="video-thumb" href="${v.url}" target="_blank" rel="noopener">
+               <img src="${v.thumb}" alt="${v.title[currentLang]}">
+               <span class="video-lang">${v.badge}</span>
+               <span class="play-badge">▶</span>
+             </a>`
+          : `<div class="video-thumb">
+               <img src="${v.thumb}" alt="${v.title[currentLang]}" style="opacity:0.35;filter:grayscale(35%);">
+               <span class="video-lang">${v.badge}</span>
+               <span class="video-soon">${t.comingSoon}</span>
+             </div>`;
+        const link = hasUrl
+          ? `<a class="video-link" href="${v.url}" target="_blank" rel="noopener">${t.watchYt}</a>`
+          : `<span class="video-link" style="color:var(--muted);cursor:default;">${t.comingSoon}</span>`;
+        return `<article class="video-card">${media}<div class="video-body"><h3>${v.title[currentLang]}</h3><p>${v.desc[currentLang]}</p>${link}</div></article>`;
+      }).join("");
+    }
+
+    function renderStages() {
+      const t = I18N[currentLang];
+      const diffMap = {
+        easy: ["diff-easy", t.diffEasy],
+        normal: ["diff-normal", t.diffNormal],
+        hard: ["diff-hard", t.diffHard]
+      };
+      const filtered = STAGES.filter(s => currentAct === "all" || String(s.act) === currentAct);
+      const grid = document.getElementById("stagesGrid");
+      grid.innerHTML = filtered.map(s => {
+        const [title, desc, tip] = s[currentLang];
+        const [diffCls, diffTxt] = diffMap[s.diff];
+        return `
+          <article class="stage-card">
+            <div class="stage-top">
+              <span class="stage-num">${s.icon} ${t.stageLabel} ${s.n}</span>
+              <span class="diff ${diffCls}">${diffTxt}</span>
+            </div>
+            <h3>${title}</h3>
+            <p>${desc}</p>
+            <div class="stage-tip"><strong>${t.tipPrefix}</strong> ${tip}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function setLang(lang) {
+      currentLang = lang === "en" ? "en" : "es";
+      document.documentElement.lang = currentLang;
+      try { localStorage.setItem("piu_lang", currentLang); } catch (_) {}
+      const t = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (t[k] !== undefined) el.innerHTML = t[k];
+      });
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLang);
+      });
+      renderVideos();
+      renderStages();
+    }
+
+    function filterAct(act) {
+      currentAct = act;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-act") === act);
+      });
+      renderStages();
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+
+    (function init() {
+      let saved = null;
+      try { saved = localStorage.getItem("piu_lang"); } catch (_) {}
+      const browserLang = (navigator.language || "es").toLowerCase().startsWith("en") ? "en" : "es";
+      setLang(saved || browserLang);
+    })();
+  </script>
 </body>
 </html>

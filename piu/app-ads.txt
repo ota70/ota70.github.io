@@ -1,3 +1,1 @@
-# Sustituye pub-XXXXXXXXXXXXXXXX por tu ID de editor real de Google AdMob
-# cuando crees tu cuenta en https://admob.google.com/ y activa GitHub Pages en /docs.
-google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-2357090877699991, DIRECT, f08c47fec0942fa0
