@@ -430,7 +430,7 @@
             Ballateca te permite tener clasificados todos tus vídeos de baile. Organiza tus clases por estilo, lugar, profesores y etiquetas, repasa cada figura con zoom, espejo, cámara lenta, BPM y cortes, y comparte paquetes completos en formato .btec.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.bailalab.app" target="_blank" rel="noopener">
+            <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.lopeses.ballateca" target="_blank" rel="noopener">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.77 1.77 0 0 1-.61-1.337V3.151c0-.528.234-1.012.609-1.337zm11.244 11.247l2.893 2.893-11.33 6.54 8.437-9.433zm3.896-2.248l2.587 1.494c.885.511.885 1.787 0 2.298l-2.587 1.494-3.164-3.164 3.164-2.122zM6.416 1.506l11.33 6.54-2.893 2.893-8.437-9.433z"/></svg>
               <span data-i18n="ctaPlay">Google Play</span>
             </a>
@@ -441,7 +441,7 @@
         <aside class="hero-card">
           <img src="assets/icon.svg" alt="Ballateca Icon">
           <div style="font-weight:800;font-size:1.06rem;color:#fffaf5;" data-i18n="cardTagline">100 % local · Sin cuentas · Gratis</div>
-          <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;"><code>com.bailalab.app</code></div>
+          <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;"><code>com.lopeses.ballateca</code></div>
           <div class="hero-stats">
             <div class="stat"><strong>MD5</strong><span data-i18n="statDup">Sin duplicados</span></div>
             <div class="stat"><strong>BPM</strong><span data-i18n="statBpm">Pulso y 1</span></div>
@@ -499,21 +499,25 @@
           <p data-i18n="shotsSub">Pulsa sobre cualquier captura para verla ampliada.</p>
         </div>
         <div class="gallery">
-          <div class="shot" onclick="openLightbox('assets/shot_01_library.svg')">
-            <img src="assets/shot_01_library.svg" alt="Biblioteca de vídeos Ballateca">
+          <div class="shot" onclick="openLightbox('assets/shot_01_library.jpg')">
+            <img src="assets/shot_01_library.jpg" alt="Biblioteca de vídeos Ballateca">
             <div class="shot-cap" data-i18n="s1">Biblioteca de clases</div>
           </div>
-          <div class="shot" onclick="openLightbox('assets/shot_02_player.svg')">
-            <img src="assets/shot_02_player.svg" alt="Reproductor con BPM y cortes">
+          <div class="shot" onclick="openLightbox('assets/shot_03_filters.jpg')">
+            <img src="assets/shot_03_filters.jpg" alt="Filtros desplegables por estilo, lugar y profesores">
+            <div class="shot-cap" data-i18n="s3">Filtros desplegables</div>
+          </div>
+          <div class="shot" onclick="openLightbox('assets/shot_02_player_cut.jpg')">
+            <img src="assets/shot_02_player_cut.jpg" alt="Reproductor con BPM, gráfica de bips y cortes">
             <div class="shot-cap" data-i18n="s2">Reproductor · BPM · Cortes</div>
           </div>
-          <div class="shot" onclick="openLightbox('assets/shot_03_filters.svg')">
-            <img src="assets/shot_03_filters.svg" alt="Filtros por estilo, lugar y profesores">
-            <div class="shot-cap" data-i18n="s3">Filtros desplegables y MD5</div>
+          <div class="shot" onclick="openLightbox('assets/shot_04_photos.jpg')">
+            <img src="assets/shot_04_photos.jpg" alt="Carrusel de fotos con zoom">
+            <div class="shot-cap" data-i18n="s4">Carrusel de fotos</div>
           </div>
-          <div class="shot" onclick="openLightbox('assets/shot_04_photos_btec.svg')">
-            <img src="assets/shot_04_photos_btec.svg" alt="Carrusel de fotos y formato .btec">
-            <div class="shot-cap" data-i18n="s4">Carrusel de fotos y .btec</div>
+          <div class="shot" onclick="openLightbox('assets/shot_05_share.jpg')">
+            <img src="assets/shot_05_share.jpg" alt="Compartir clase .btec o solo vídeo">
+            <div class="shot-cap" data-i18n="s5">Compartir .btec o vídeo</div>
           </div>
         </div>
       </div>
@@ -581,7 +585,7 @@
         f6Title: "Copias en tu Nube o memoria local",
         f6Desc: "Exporta tu biblioteca completa en un único archivo .btec a Google Drive, OneDrive o almacenamiento local, e impórtalo sin duplicar nada.",
         shotsTitle: "Capturas de la aplicación", shotsSub: "Pulsa sobre cualquier captura para verla ampliada.",
-        s1: "Biblioteca de clases", s2: "Reproductor · BPM · Cortes", s3: "Filtros desplegables y MD5", s4: "Carrusel de fotos y .btec",
+        s1: "Biblioteca de clases", s2: "Reproductor · BPM · Cortes", s3: "Filtros desplegables", s4: "Carrusel de fotos", s5: "Compartir .btec o vídeo",
         btecTitle: "Comparte clases completas con formato .btec",
         btecDesc: "Envía una clase por WhatsApp o Drive con todo incluido para tu pareja de baile o compañeros de academia:",
         b1: "Empaqueta vídeo, cortes con nombre, capturas, lugar, profesores, etiquetas y notas.",
@@ -611,7 +615,7 @@
         f6Title: "Còpies al Núvol o memòria local",
         f6Desc: "Exporta tota la biblioteca en un sol fitxer .btec a Google Drive, OneDrive o memòria local i importa-la sense duplicats.",
         shotsTitle: "Captures de l'aplicació", shotsSub: "Toca qualsevol captura per ampliar-la.",
-        s1: "Biblioteca de classes", s2: "Reproductor · BPM · Talls", s3: "Filtres desplegables i MD5", s4: "Carrusel de fotos i .btec",
+        s1: "Biblioteca de classes", s2: "Reproductor · BPM · Talls", s3: "Filtres desplegables", s4: "Carrusel de fotos", s5: "Compartir .btec o vídeo",
         btecTitle: "Comparteix classes completes amb format .btec",
         btecDesc: "Envia una classe per WhatsApp o Drive amb tot inclòs per a la teva parella de ball o companys:",
         b1: "Empaqueta vídeo, talls amb nom, captures, lloc, professors, etiquetes i notes.",
@@ -641,7 +645,7 @@
         f6Title: "Cloud & local backups",
         f6Desc: "Export your entire library into a single .btec archive to Google Drive, OneDrive, or local storage and import duplicate-free.",
         shotsTitle: "App screenshots", shotsSub: "Click any screenshot to zoom in.",
-        s1: "Class library", s2: "Player · BPM · Cuts", s3: "Collapsible filters & MD5", s4: "Photo carousel & .btec",
+        s1: "Class library", s2: "Player · BPM · Cuts", s3: "Collapsible filters", s4: "Photo carousel", s5: "Share .btec or video",
         btecTitle: "Share complete classes with .btec",
         btecDesc: "Send a class via WhatsApp or Drive with everything bundled for your dance partner or classmates:",
         b1: "Bundles video, named cuts, photo captures, venue, instructors, tags, and notes.",
