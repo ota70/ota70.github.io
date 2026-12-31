@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 720" width="540" height="1080">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#191624"/>
+      <stop offset="100%" stop-color="#13101B"/>
+    </linearGradient>
+    <linearGradient id="thumb1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C2185B"/>
+      <stop offset="100%" stop-color="#4A148C"/>
+    </linearGradient>
+    <linearGradient id="thumb2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E65100"/>
+      <stop offset="100%" stop-color="#7B1FA2"/>
+    </linearGradient>
+    <linearGradient id="thumb3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#AD1457"/>
+      <stop offset="100%" stop-color="#1A237E"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="720" rx="28" fill="url(#bg1)"/>
+  <!-- Status bar -->
+  <text x="24" y="28" fill="#B8B1CD" font-family="system-ui,sans-serif" font-size="12" font-weight="600">20:30</text>
+  <rect x="296" y="18" width="40" height="11" rx="3" fill="none" stroke="#B8B1CD" stroke-width="1.3"/>
+  <rect x="299" y="20.5" width="28" height="6" rx="1.5" fill="#6EE7B7"/>
+
+  <!-- Top App Bar -->
+  <rect x="0" y="38" width="360" height="60" fill="#1C1829"/>
+  <rect x="16" y="49" width="38" height="38" rx="10" fill="#E91E63"/>
+  <text x="35" y="74" text-anchor="middle" fill="#FFF" font-family="system-ui,sans-serif" font-size="18" font-weight="800">B</text>
+  <text x="64" y="67" fill="#FFF" font-family="system-ui,sans-serif" font-size="20" font-weight="800">Ballateca</text>
+  <text x="64" y="83" fill="#A9A2BE" font-family="system-ui,sans-serif" font-size="11">3 vídeos guardados</text>
+  <circle cx="332" cy="60" r="2" fill="#E4DEF3"/>
+  <circle cx="332" cy="68" r="2" fill="#E4DEF3"/>
+  <circle cx="332" cy="76" r="2" fill="#E4DEF3"/>
+
+  <!-- Collapsed Filter Pill -->
+  <rect x="16" y="108" width="142" height="34" rx="10" fill="#262138" stroke="#3D3659" stroke-width="1"/>
+  <text x="32" y="130" fill="#F3EFE6" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700">☰  Filtros y orden ▾</text>
+
+  <!-- Card 1: Bachata -->
+  <rect x="16" y="154" width="328" height="162" rx="16" fill="#211D30" stroke="#36304D" stroke-width="1.2"/>
+  <rect x="28" y="166" width="90" height="68" rx="11" fill="url(#thumb1)"/>
+  <circle cx="73" cy="200" r="14" fill="#000" fill-opacity="0.45"/>
+  <polygon points="69,193 69,207 81,200" fill="#FFF"/>
+  <rect x="86" y="216" width="28" height="14" rx="4" fill="#000" fill-opacity="0.72"/>
+  <text x="100" y="227" text-anchor="middle" fill="#FFF" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700">0:42</text>
+
+  <rect x="128" y="167" width="76" height="18" rx="6" fill="#C2185B" fill-opacity="0.25"/>
+  <text x="136" y="180" fill="#FF80AB" font-family="system-ui,sans-serif" font-size="10.5" font-weight="800">✦ Bachata</text>
+  <text x="212" y="180" fill="#9E97B5" font-family="system-ui,sans-serif" font-size="10.5">28/12/2026</text>
+  <text x="128" y="201" fill="#FFF" font-family="system-ui,sans-serif" font-size="15.5" font-weight="800">Figura 70 · Giro doble</text>
+  <text x="128" y="218" fill="#A9A2BE" font-family="system-ui,sans-serif" font-size="11">3 cortes · 2 fotos · 18.4 MB</text>
+  <text x="322" y="185" text-anchor="middle" fill="#F59E0B" font-family="system-ui,sans-serif" font-size="18">★</text>
+
+  <!-- Tags Row -->
+  <rect x="28" y="244" width="84" height="20" rx="10" fill="#322C4A"/>
+  <text x="70" y="258" text-anchor="middle" fill="#E4DEF3" font-family="system-ui,sans-serif" font-size="10" font-weight="600">📍 Sala Azúcar</text>
+  <rect x="118" y="244" width="88" height="20" rx="10" fill="#3A2842"/>
+  <text x="162" y="258" text-anchor="middle" fill="#F8BBD0" font-family="system-ui,sans-serif" font-size="10" font-weight="600">👤 Carlos y Ana</text>
+  <rect x="212" y="244" width="42" height="20" rx="10" fill="#2A263D"/>
+  <text x="233" y="258" text-anchor="middle" fill="#B8B1CD" font-family="system-ui,sans-serif" font-size="10">#70</text>
+
+  <!-- Action Row -->
+  <rect x="28" y="274" width="76" height="32" rx="16" fill="#FF7043"/>
+  <text x="66" y="294" text-anchor="middle" fill="#18121E" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800">▶ Ver</text>
+  <rect x="112" y="274" width="90" height="32" rx="16" fill="none" stroke="#534B72" stroke-width="1.2"/>
+  <text x="157" y="294" text-anchor="middle" fill="#E4DEF3" font-family="system-ui,sans-serif" font-size="12" font-weight="700">🖼 Fotos (2)</text>
+  <circle cx="316" cy="290" r="17" fill="#322C4A"/>
+  <text x="316" y="295" text-anchor="middle" fill="#FFF" font-family="system-ui,sans-serif" font-size="14">⤴</text>
+
+  <!-- Card 2: Salsa -->
+  <rect x="16" y="328" width="328" height="162" rx="16" fill="#211D30" stroke="#36304D" stroke-width="1.2"/>
+  <rect x="28" y="340" width="90" height="68" rx="11" fill="url(#thumb2)"/>
+  <circle cx="73" cy="374" r="14" fill="#000" fill-opacity="0.45"/>
+  <polygon points="69,367 69,381 81,374" fill="#FFF"/>
+  <rect x="86" y="390" width="28" height="14" rx="4" fill="#000" fill-opacity="0.72"/>
+  <text x="100" y="401" text-anchor="middle" fill="#FFF" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700">1:05</text>
+
+  <rect x="128" y="341" width="64" height="18" rx="6" fill="#E65100" fill-opacity="0.25"/>
+  <text x="136" y="354" fill="#FFAB76" font-family="system-ui,sans-serif" font-size="10.5" font-weight="800">🔥 Salsa</text>
+  <text x="200" y="354" fill="#9E97B5" font-family="system-ui,sans-serif" font-size="10.5">22/12/2026</text>
+  <text x="128" y="375" fill="#FFF" font-family="system-ui,sans-serif" font-size="15.5" font-weight="800">Enchufla + Sombrero</text>
+  <text x="128" y="392" fill="#A9A2BE" font-family="system-ui,sans-serif" font-size="11">4 cortes · 1 foto · 29.1 MB</text>
+  <text x="322" y="359" text-anchor="middle" fill="#6F688A" font-family="system-ui,sans-serif" font-size="18">☆</text>
+
+  <rect x="28" y="418" width="98" height="20" rx="10" fill="#322C4A"/>
+  <text x="77" y="432" text-anchor="middle" fill="#E4DEF3" font-family="system-ui,sans-serif" font-size="10" font-weight="600">📍 Academia Sol</text>
+  <rect x="132" y="418" width="76" height="20" rx="10" fill="#3A2842"/>
+  <text x="170" y="432" text-anchor="middle" fill="#F8BBD0" font-family="system-ui,sans-serif" font-size="10" font-weight="600">👤 Profe Luis</text>
+  <rect x="214" y="418" width="58" height="20" rx="10" fill="#2A263D"/>
+  <text x="243" y="432" text-anchor="middle" fill="#B8B1CD" font-family="system-ui,sans-serif" font-size="10">#Social</text>
+
+  <rect x="28" y="448" width="76" height="32" rx="16" fill="#FF7043"/>
+  <text x="66" y="468" text-anchor="middle" fill="#18121E" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800">▶ Ver</text>
+  <rect x="112" y="448" width="90" height="32" rx="16" fill="none" stroke="#534B72" stroke-width="1.2"/>
+  <text x="157" y="468" text-anchor="middle" fill="#E4DEF3" font-family="system-ui,sans-serif" font-size="12" font-weight="700">🖼 Fotos (1)</text>
+  <circle cx="316" cy="464" r="17" fill="#322C4A"/>
+  <text x="316" y="469" text-anchor="middle" fill="#FFF" font-family="system-ui,sans-serif" font-size="14">⤴</text>
+
+  <!-- Card 3 preview -->
+  <rect x="16" y="502" width="328" height="96" rx="16" fill="#211D30" stroke="#36304D" stroke-width="1.2"/>
+  <rect x="28" y="514" width="90" height="68" rx="11" fill="url(#thumb3)"/>
+  <rect x="128" y="515" width="76" height="18" rx="6" fill="#C2185B" fill-opacity="0.25"/>
+  <text x="136" y="528" fill="#FF80AB" font-family="system-ui,sans-serif" font-size="10.5" font-weight="800">✦ Bachata</text>
+  <text x="128" y="549" fill="#FFF" font-family="system-ui,sans-serif" font-size="15" font-weight="800">Onda + Cambré final</text>
+  <text x="128" y="566" fill="#A9A2BE" font-family="system-ui,sans-serif" font-size="11">2 cortes · 0 fotos · 14.8 MB</text>
+
+  <!-- FAB -->
+  <rect x="206" y="592" width="138" height="48" rx="16" fill="#FFB595"/>
+  <text x="275" y="621" text-anchor="middle" fill="#1C121D" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800">+ Añadir vídeo</text>
+
+  <!-- Bottom Ad Bar Placeholder -->
+  <rect x="0" y="656" width="360" height="64" fill="#1A1627"/>
+  <line x1="0" y1="656" x2="360" y2="656" stroke="#342E4C" stroke-width="1"/>
+  <rect x="20" y="666" width="320" height="42" rx="8" fill="#252038" stroke="#3B3555" stroke-width="1"/>
+  <text x="180" y="691" text-anchor="middle" fill="#8C85A8" font-family="system-ui,sans-serif" font-size="11">Espacio banner discreto (nunca sobre el vídeo)</text>
+</svg>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ballateca — Tu biblioteca de vídeos de Salsa y Bachata para Android</title>
+  <meta name="description" content="Organiza, clasifica y estudia todos tus vídeos de clases de Salsa y Bachata en Android. Zoom, espejo, cámara lenta, cortes A→B, BPM con gráfica de bips, capturas y formato .btec offline.">
+  <meta property="og:title" content="Ballateca — Biblioteca de vídeos de baile para Android">
+  <meta property="og:description" content="Clasifica tus clases de Salsa y Bachata por lugar, profesores y etiquetas, estudia cada figura con zoom, espejo, cámara lenta, BPM y cortes, y comparte en formato .btec.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <style>
+    :root {
+      --bg: #0f0b1a;
+      --bg-soft: #171228;
+      --card: #1f1935;
+      --card-hover: #282043;
+      --border: #382e59;
+      --text: #f5f0ea;
+      --muted: #bdb3d1;
+      --coral: #ff9e7d;
+      --coral-strong: #ff7043;
+      --pink: #ff6b8b;
+      --coral-soft: rgba(255, 112, 67, 0.16);
+      --green: #0f9d58;
+      --green-hover: #14b567;
+      --radius: 18px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 11, 26, 0.88);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--coral); }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--coral);
+      color: #161021;
+    }
+
+    /* Hero */
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 112, 67, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 82% 24%, rgba(233, 30, 99, 0.22) 0%, transparent 48%),
+        linear-gradient(180deg, #1b1330 0%, var(--bg) 100%);
+    }
+    .hero-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 68px 20px 64px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--coral-soft);
+      border: 1px solid rgba(255, 158, 125, 0.45);
+      color: var(--coral);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 16px 0 12px;
+      font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #fffaf5;
+    }
+    .hero p.lead {
+      margin: 0 0 26px;
+      font-size: 1.08rem;
+      color: #e4ddf4;
+      max-width: 600px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-play {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(15, 157, 88, 0.32);
+    }
+    .btn-play:hover { background: var(--green-hover); }
+    .btn-ghost {
+      background: rgba(31, 25, 53, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--text);
+    }
+    .hero-card {
+      background: rgba(25, 19, 44, 0.88);
+      border: 1px solid rgba(255, 158, 125, 0.38);
+      border-radius: 22px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
+    }
+    .hero-card img {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 26px;
+      box-shadow: 0 12px 28px rgba(233, 30, 99, 0.32);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .stat {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--coral);
+      line-height: 1.15;
+    }
+    .stat span {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 64px 20px;
+    }
+    .section-alt {
+      background: var(--bg-soft);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 30px;
+    }
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      color: #fffaf5;
+      letter-spacing: -0.015em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Feature cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .card:hover {
+      border-color: rgba(255, 158, 125, 0.5);
+      background: var(--card-hover);
+    }
+    .card-icon {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--coral);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .shot {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.15s, border-color 0.15s;
+      padding: 10px 10px 0;
+    }
+    .shot:hover {
+      transform: translateY(-3px);
+      border-color: var(--coral);
+    }
+    .shot img {
+      width: 100%;
+      border-radius: 14px;
+    }
+    .shot-cap {
+      padding: 11px 8px 13px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* Format .btec highlight */
+    .btec-box {
+      background: linear-gradient(135deg, rgba(255, 112, 67, 0.14), rgba(233, 30, 99, 0.12));
+      border: 1px solid rgba(255, 158, 125, 0.42);
+      border-radius: 20px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .btec-list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: #e4ddf4;
+      font-size: 0.95rem;
+    }
+    .btec-list li { margin-bottom: 6px; }
+    .btec-badge {
+      background: rgba(15, 11, 26, 0.75);
+      border: 1px solid rgba(255, 158, 125, 0.5);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    .btec-ext {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--coral);
+      letter-spacing: 0.03em;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 4, 12, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-height: 92vh;
+      max-width: 92vw;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #0a0712;
+      padding: 34px 20px;
+    }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--coral); }
+
+    @media (max-width: 820px) {
+      .hero-inner, .btec-box { grid-template-columns: 1fr; }
+      .nav-links a { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/icon.svg" alt="Ballateca">
+        <span>Ballateca</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#funciones" data-i18n="navFeatures">Funciones</a>
+        <a href="#capturas" data-i18n="navGallery">Capturas</a>
+        <a href="#btec" data-i18n="navBtec">Formato .btec</a>
+        <a href="privacy-policy.html" data-i18n="navPrivacy">Privacidad</a>
+        <a href="../index.html" data-i18n="navAllApps">Más apps</a>
+        <div class="lang-switch" aria-label="Language">
+          <button class="lang-btn active" data-lang="es" onclick="setLang('es')">ES</button>
+          <button class="lang-btn" data-lang="ca" onclick="setLang('ca')">CA</button>
+          <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow" data-i18n="heroEyebrow">💃 Salsa &amp; Bachata · Android Offline</span>
+          <h1>Ballateca</h1>
+          <p class="lead" data-i18n="heroLead">
+            Ballateca te permite tener clasificados todos tus vídeos de baile. Organiza tus clases por estilo, lugar, profesores y etiquetas, repasa cada figura con zoom, espejo, cámara lenta, BPM y cortes, y comparte paquetes completos en formato .btec.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.bailalab.app" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.77 1.77 0 0 1-.61-1.337V3.151c0-.528.234-1.012.609-1.337zm11.244 11.247l2.893 2.893-11.33 6.54 8.437-9.433zm3.896-2.248l2.587 1.494c.885.511.885 1.787 0 2.298l-2.587 1.494-3.164-3.164 3.164-2.122zM6.416 1.506l11.33 6.54-2.893 2.893-8.437-9.433z"/></svg>
+              <span data-i18n="ctaPlay">Google Play</span>
+            </a>
+            <a class="btn btn-ghost" href="#capturas" data-i18n="ctaShots">Ver capturas</a>
+            <a class="btn btn-ghost" href="privacy-policy.html" data-i18n="ctaPrivacy">Política de privacidad</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <img src="assets/icon.svg" alt="Ballateca Icon">
+          <div style="font-weight:800;font-size:1.06rem;color:#fffaf5;" data-i18n="cardTagline">100 % local · Sin cuentas · Gratis</div>
+          <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;"><code>com.bailalab.app</code></div>
+          <div class="hero-stats">
+            <div class="stat"><strong>MD5</strong><span data-i18n="statDup">Sin duplicados</span></div>
+            <div class="stat"><strong>BPM</strong><span data-i18n="statBpm">Pulso y 1</span></div>
+            <div class="stat"><strong>.btec</strong><span data-i18n="statBtec">Portable</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="funciones">
+      <div class="section-head">
+        <h2 data-i18n="featTitle">Pensada para estudiar y no olvidar ninguna figura</h2>
+        <p data-i18n="featSub">Deja de perder tus grabaciones de clase entre miles de fotos de la galería. En Ballateca encuentras cualquier figura en segundos.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-icon">🗂️</span>
+          <h3 data-i18n="f1Title">Biblioteca con filtros combinables</h3>
+          <p data-i18n="f1Desc">Clasifica cada vídeo por Salsa o Bachata, lugar/academia, profesores, fecha, etiquetas y favoritos. Control antiduplicados por huella MD5 real del fichero.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔍</span>
+          <h3 data-i18n="f2Title">Reproductor hecho para bailarines</h3>
+          <p data-i18n="f2Desc">Zoom con dos dedos, modo espejo instantáneo, giro de 90°, cámara lenta (0.25x, 0.5x, 0.75x), avance fotograma a fotograma y silencio a un toque.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">✂️</span>
+          <h3 data-i18n="f3Title">Cortes no destructivos</h3>
+          <p data-i18n="f3Desc">Marca bucles Inicio→Fin o puntos de solo inicio con nombres propios sin duplicar el vídeo. Ajusta las flechas sobre la barra con zoom y repite la figura sin parar.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🎵</span>
+          <h3 data-i18n="f4Title">Detector de BPM y Tiempo 1</h3>
+          <p data-i18n="f4Desc">Gráfica superior de bips musicales con el BPM calculado y el tiempo 1 resaltado en dorado. Toca la gráfica en cualquier instante para reanclar el 1.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📸</span>
+          <h3 data-i18n="f5Title">Carrusel de capturas (Fotos)</h3>
+          <p data-i18n="f5Desc">Guarda fotos exactas de un agarre o postura en pausa. Consúltalas en un navegador en carrusel con zoom, compartir y borrar directamente desde la ficha.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">☁️</span>
+          <h3 data-i18n="f6Title">Copias en tu Nube o memoria local</h3>
+          <p data-i18n="f6Desc">Exporta tu biblioteca completa en un único archivo .btec a Google Drive, OneDrive o almacenamiento local, e impórtalo sin duplicar nada.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots Gallery -->
+    <section class="section-alt">
+      <div class="section" id="capturas">
+        <div class="section-head">
+          <h2 data-i18n="shotsTitle">Capturas de la aplicación</h2>
+          <p data-i18n="shotsSub">Pulsa sobre cualquier captura para verla ampliada.</p>
+        </div>
+        <div class="gallery">
+          <div class="shot" onclick="openLightbox('assets/shot_01_library.svg')">
+            <img src="assets/shot_01_library.svg" alt="Biblioteca de vídeos Ballateca">
+            <div class="shot-cap" data-i18n="s1">Biblioteca de clases</div>
+          </div>
+          <div class="shot" onclick="openLightbox('assets/shot_02_player.svg')">
+            <img src="assets/shot_02_player.svg" alt="Reproductor con BPM y cortes">
+            <div class="shot-cap" data-i18n="s2">Reproductor · BPM · Cortes</div>
+          </div>
+          <div class="shot" onclick="openLightbox('assets/shot_03_filters.svg')">
+            <img src="assets/shot_03_filters.svg" alt="Filtros por estilo, lugar y profesores">
+            <div class="shot-cap" data-i18n="s3">Filtros desplegables y MD5</div>
+          </div>
+          <div class="shot" onclick="openLightbox('assets/shot_04_photos_btec.svg')">
+            <img src="assets/shot_04_photos_btec.svg" alt="Carrusel de fotos y formato .btec">
+            <div class="shot-cap" data-i18n="s4">Carrusel de fotos y .btec</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Format .btec -->
+    <section class="section" id="btec">
+      <div class="btec-box">
+        <div>
+          <h2 style="margin:0 0 8px;color:#fffaf5;" data-i18n="btecTitle">Comparte clases completas con formato .btec</h2>
+          <p style="margin:0;color:#e4ddf4;" data-i18n="btecDesc">
+            Envía una clase por WhatsApp o Drive con todo incluido para tu pareja de baile o compañeros de academia:
+          </p>
+          <ul class="btec-list">
+            <li data-i18n="b1">Empaqueta vídeo, cortes con nombre, capturas, lugar, profesores, etiquetas y notas.</li>
+            <li data-i18n="b2">Quien ya tiene Ballateca solo toca el archivo .btec para importarlo al instante sin duplicados.</li>
+            <li data-i18n="b3">Si la otra persona no usa Ballateca, desde el reproductor puedes elegir enviar solo el vídeo normal.</li>
+          </ul>
+        </div>
+        <div class="btec-badge">
+          <div class="btec-ext">.btec</div>
+          <div style="font-size:0.86rem;color:var(--muted);margin-top:6px;" data-i18n="btecNote">
+            Formato portable propio de Ballateca · Compatible offline
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>&copy; 2026 Ballateca · ota70 · <a href="mailto:germanets.lopeses@gmail.com">germanets.lopeses@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="privacy-policy.html" data-i18n="fPrivacy">Política de Privacidad</a>
+        <a href="terms-of-service.html" data-i18n="fTerms">Condiciones del Servicio</a>
+        <a href="../index.html" data-i18n="fPortal">Otras apps (PIU)</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Preview">
+  </div>
+
+  <script>
+    const I18N = {
+      es: {
+        navFeatures: "Funciones", navGallery: "Capturas", navBtec: "Formato .btec", navPrivacy: "Privacidad", navAllApps: "Más apps",
+        heroEyebrow: "💃 Salsa & Bachata · Android Offline",
+        heroLead: "Ballateca te permite tener clasificados todos tus vídeos de baile. Organiza tus clases por estilo, lugar, profesores y etiquetas, repasa cada figura con zoom, espejo, cámara lenta, BPM y cortes, y comparte paquetes completos en formato .btec.",
+        ctaPlay: "Google Play", ctaShots: "Ver capturas", ctaPrivacy: "Política de privacidad",
+        cardTagline: "100 % local · Sin cuentas · Gratis", statDup: "Sin duplicados", statBpm: "Pulso y 1", statBtec: "Portable",
+        featTitle: "Pensada para estudiar y no olvidar ninguna figura",
+        featSub: "Deja de perder tus grabaciones de clase entre miles de fotos de la galería. En Ballateca encuentras cualquier figura en segundos.",
+        f1Title: "Biblioteca con filtros combinables",
+        f1Desc: "Clasifica cada vídeo por Salsa o Bachata, lugar/academia, profesores, fecha, etiquetas y favoritos. Control antiduplicados por huella MD5 real del fichero.",
+        f2Title: "Reproductor hecho para bailarines",
+        f2Desc: "Zoom con dos dedos, modo espejo instantáneo, giro de 90°, cámara lenta (0.25x, 0.5x, 0.75x), avance fotograma a fotograma y silencio a un toque.",
+        f3Title: "Cortes no destructivos",
+        f3Desc: "Marca bucles Inicio→Fin o puntos de solo inicio con nombres propios sin duplicar el vídeo. Ajusta las flechas sobre la barra con zoom y repite la figura sin parar.",
+        f4Title: "Detector de BPM y Tiempo 1",
+        f4Desc: "Gráfica superior de bips musicales con el BPM calculado y el tiempo 1 resaltado en dorado. Toca la gráfica en cualquier instante para reanclar el 1.",
+        f5Title: "Carrusel de capturas (Fotos)",
+        f5Desc: "Guarda fotos exactas de un agarre o postura en pausa. Consúltalas en un navegador en carrusel con zoom, compartir y borrar directamente desde la ficha.",
+        f6Title: "Copias en tu Nube o memoria local",
+        f6Desc: "Exporta tu biblioteca completa en un único archivo .btec a Google Drive, OneDrive o almacenamiento local, e impórtalo sin duplicar nada.",
+        shotsTitle: "Capturas de la aplicación", shotsSub: "Pulsa sobre cualquier captura para verla ampliada.",
+        s1: "Biblioteca de clases", s2: "Reproductor · BPM · Cortes", s3: "Filtros desplegables y MD5", s4: "Carrusel de fotos y .btec",
+        btecTitle: "Comparte clases completas con formato .btec",
+        btecDesc: "Envía una clase por WhatsApp o Drive con todo incluido para tu pareja de baile o compañeros de academia:",
+        b1: "Empaqueta vídeo, cortes con nombre, capturas, lugar, profesores, etiquetas y notas.",
+        b2: "Quien ya tiene Ballateca solo toca el archivo .btec para importarlo al instante sin duplicados.",
+        b3: "Si la otra persona no usa Ballateca, desde el reproductor puedes elegir enviar solo el vídeo normal.",
+        btecNote: "Formato portable propio de Ballateca · Compatible offline",
+        fPrivacy: "Política de Privacidad", fTerms: "Condiciones del Servicio", fPortal: "Otras apps (PIU)"
+      },
+      ca: {
+        navFeatures: "Funcions", navGallery: "Captures", navBtec: "Format .btec", navPrivacy: "Privacitat", navAllApps: "Més apps",
+        heroEyebrow: "💃 Salsa & Bachata · Android Offline",
+        heroLead: "Ballateca et permet tenir classificats tots els teus vídeos de ball. Organitza les classes per estil, lloc, professors i etiquetes, repassa cada figura amb zoom, mirall, càmera lenta, BPM i talls, i comparteix paquets complets en format .btec.",
+        ctaPlay: "Google Play", ctaShots: "Veure captures", ctaPrivacy: "Política de privacitat",
+        cardTagline: "100 % local · Sense comptes · Gratuïta", statDup: "Sense duplicats", statBpm: "Pols i 1", statBtec: "Portable",
+        featTitle: "Pensada per estudiar i no oblidar cap figura",
+        featSub: "Deixa de perdre els vídeos de classe entre milers de fotos de la galeria. A Ballateca trobes qualsevol pas en segons.",
+        f1Title: "Biblioteca amb filtres combinables",
+        f1Desc: "Classifica cada vídeo per Salsa o Bachata, lloc/acadèmia, professors, data, etiquetes i favorits. Control antiduplicats per empremta MD5 real.",
+        f2Title: "Reproductor fet per a balladors",
+        f2Desc: "Zoom amb dos dits, mode mirall instantani, gir de 90°, càmera lenta (0.25x, 0.5x, 0.75x), fotograma a fotograma i silenci ràpid.",
+        f3Title: "Talls no destructius",
+        f3Desc: "Marca bucles Inici→Fi o punts de només inici amb nom propi sense duplicar el vídeo. Ajusta les fletxes sobre la barra amb zoom.",
+        f4Title: "Detector de BPM i Temps 1",
+        f4Desc: "Gràfica superior de polsos musicals amb el BPM calculat i el temps 1 destacat en daurat. Toca la gràfica per reajustar l'1.",
+        f5Title: "Carrusel de captures (Fotos)",
+        f5Desc: "Desa fotos exactes d'una postura o agafada en pausa i navega-hi en carrusel amb zoom, compartir i esborrar.",
+        f6Title: "Còpies al Núvol o memòria local",
+        f6Desc: "Exporta tota la biblioteca en un sol fitxer .btec a Google Drive, OneDrive o memòria local i importa-la sense duplicats.",
+        shotsTitle: "Captures de l'aplicació", shotsSub: "Toca qualsevol captura per ampliar-la.",
+        s1: "Biblioteca de classes", s2: "Reproductor · BPM · Talls", s3: "Filtres desplegables i MD5", s4: "Carrusel de fotos i .btec",
+        btecTitle: "Comparteix classes completes amb format .btec",
+        btecDesc: "Envia una classe per WhatsApp o Drive amb tot inclòs per a la teva parella de ball o companys:",
+        b1: "Empaqueta vídeo, talls amb nom, captures, lloc, professors, etiquetes i notes.",
+        b2: "Qui ja té Ballateca només toca el fitxer .btec per importar-lo a l'instant sense duplicats.",
+        b3: "Si l'altra persona no té Ballateca, des del reproductor pots triar enviar només el vídeo normal.",
+        btecNote: "Format portable propi de Ballateca · Compatible offline",
+        fPrivacy: "Política de Privacitat", fTerms: "Condicions del Servei", fPortal: "Altres apps (PIU)"
+      },
+      en: {
+        navFeatures: "Features", navGallery: "Screenshots", navBtec: ".btec Format", navPrivacy: "Privacy", navAllApps: "More apps",
+        heroEyebrow: "💃 Salsa & Bachata · Offline Android",
+        heroLead: "Ballateca keeps all your dance class videos organized. Classify by style, venue, instructors, and tags, study every move with pinch-to-zoom, mirror, slow motion, BPM & cuts, and share full classes in .btec format.",
+        ctaPlay: "Google Play", ctaShots: "View screenshots", ctaPrivacy: "Privacy Policy",
+        cardTagline: "100% local · No accounts · Free", statDup: "No duplicates", statBpm: "Beat & 1", statBtec: "Portable",
+        featTitle: "Built to study dance classes and remember every move",
+        featSub: "Stop digging through thousands of camera roll clips. Find any figure in seconds.",
+        f1Title: "Combinable library filters",
+        f1Desc: "Classify videos by Salsa or Bachata, venue, instructors, date, tags, and favorites, with real MD5 duplicate prevention.",
+        f2Title: "Dancer-focused video player",
+        f2Desc: "Two-finger zoom, instant mirror mode, 90° rotation, slow motion (0.25x–1.0x), frame-by-frame stepping, and quick mute.",
+        f3Title: "Non-destructive named cuts",
+        f3Desc: "Bookmark A→B loops or start-only jump points without duplicating video files. Fine-tune handles on the zoomed timeline.",
+        f4Title: "BPM & Beat 1 visualizer",
+        f4Desc: "Top musical bip bar with detected BPM and highlighted Beat 1. Tap anywhere on the bar to re-anchor Beat 1.",
+        f5Title: "Carousel photo captures",
+        f5Desc: "Snap pause frames of tricky handholds and browse them in a smooth zoomable carousel right from each video.",
+        f6Title: "Cloud & local backups",
+        f6Desc: "Export your entire library into a single .btec archive to Google Drive, OneDrive, or local storage and import duplicate-free.",
+        shotsTitle: "App screenshots", shotsSub: "Click any screenshot to zoom in.",
+        s1: "Class library", s2: "Player · BPM · Cuts", s3: "Collapsible filters & MD5", s4: "Photo carousel & .btec",
+        btecTitle: "Share complete classes with .btec",
+        btecDesc: "Send a class via WhatsApp or Drive with everything bundled for your dance partner or classmates:",
+        b1: "Bundles video, named cuts, photo captures, venue, instructors, tags, and notes.",
+        b2: "Recipients with Ballateca simply tap the .btec file to import instantly without duplicates.",
+        b3: "Sending to someone without the app? Share just the plain video straight from the player.",
+        btecNote: "Ballateca's portable offline package format",
+        fPrivacy: "Privacy Policy", fTerms: "Terms of Service", fPortal: "Other apps (PIU)"
+      }
+    };
+
+    function setLang(lang) {
+      const dict = I18N[lang] || I18N.es;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+      document.documentElement.lang = lang;
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

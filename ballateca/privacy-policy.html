@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidad — Ballateca</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <style>
+    :root {
+      --bg: #141021;
+      --card: #1f1933;
+      --text: #f5f0ea;
+      --muted: #c2b8d6;
+      --accent: #ff9e7d;
+      --border: #382e59;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-row img {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+    }
+    h1 { margin: 0; font-size: 1.55rem; color: var(--accent); }
+    h2 { margin-top: 26px; font-size: 1.15rem; color: var(--accent); }
+    p, li { color: var(--text); }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-top: 3px; }
+    .lang-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .lang-btn {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #161021;
+      border-color: var(--accent);
+    }
+    a { color: #7ec8ff; }
+    .notice {
+      background: rgba(255, 158, 125, 0.12);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 14px 0;
+    }
+    .hidden { display: none; }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand-row">
+        <img src="assets/icon.svg" alt="Ballateca">
+        <div>
+          <h1>Ballateca</h1>
+          <div class="meta">Package: <code>com.bailalab.app</code></div>
+        </div>
+      </div>
+      <div class="lang-btns">
+        <button id="btn-es" class="lang-btn active" onclick="setLang('es')">Español</button>
+        <button id="btn-ca" class="lang-btn" onclick="setLang('ca')">Català</button>
+        <button id="btn-en" class="lang-btn" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <!-- ESPAÑOL -->
+    <main id="lang-es">
+      <h2>Política de Privacidad</h2>
+      <p class="meta">Última actualización: diciembre de 2026</p>
+
+      <p>
+        Esta Política de Privacidad explica cómo la aplicación móvil <strong>Ballateca</strong>
+        (<code>com.bailalab.app</code>) trata la información del usuario. Respetamos tu privacidad:
+        tus vídeos de baile, capturas, cortes y anotaciones se almacenan exclusivamente en tu dispositivo
+        y nunca se suben a servidores propios.
+      </p>
+
+      <h2>1. Datos almacenados localmente en tu dispositivo</h2>
+      <p>
+        <strong>Ballateca</strong> funciona de forma local (offline-first) y no requiere crear cuenta ni registro.
+        Toda tu biblioteca personal se guarda en el almacenamiento privado de tu teléfono:
+      </p>
+      <ul>
+        <li>Vídeos de clase añadidos (como copia local o enlace a tu galería) y su huella MD5 local para evitar duplicados.</li>
+        <li>Metadatos introducidos por ti: título, estilo (Salsa o Bachata), lugar, profesores, fecha, etiquetas, favoritos y notas.</li>
+        <li>Cortes de estudio (marcas de inicio y bucles) y capturas de fotogramas («Fotos») vinculadas a tus vídeos.</li>
+        <li>Análisis local de audio para mostrar los bips rítmicos y BPM (realizado íntegramente en tu teléfono sin enviar audio a internet).</li>
+      </ul>
+
+      <h2>2. Exportación, copias de seguridad y archivos .btec</h2>
+      <p>
+        Cuando decides exportar una copia de seguridad o compartir una clase (en formato <code>.btec</code> o como vídeo normal),
+        la acción se realiza únicamente bajo tu petición explícita mediante el selector nativo de Android (Storage Access Framework)
+        o la hoja de compartir del sistema (WhatsApp, Google Drive, correo, etc.). Nosotros no tenemos acceso a los archivos que
+        exportas o compartes.
+      </p>
+
+      <h2>3. Publicidad de terceros (Google AdMob)</h2>
+      <p>
+        Para mantener la aplicación gratuita, <strong>Ballateca</strong> muestra anuncios proporcionados por
+        <strong>Google AdMob</strong> (Google LLC) en la pantalla de biblioteca y en transiciones espaciadas.
+        Google y sus socios publicitarios pueden recopilar y tratar determinados datos técnicos, entre ellos:
+      </p>
+      <ul>
+        <li>Identificador de publicidad de Android (Advertising ID).</li>
+        <li>Información básica del dispositivo (modelo, versión de Android, idioma).</li>
+        <li>Dirección IP aproximada (para estimación de ubicación general y prevención de fraude).</li>
+        <li>Métricas de visualización/interacción con los anuncios y diagnósticos técnicos del SDK.</li>
+      </ul>
+      <p>
+        Puedes consultar cómo Google trata esta información en la
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a> y en
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Cómo utiliza Google la información de aplicaciones que usan sus servicios</a>.
+      </p>
+
+      <h2>4. Consentimiento en Europa (RGPD / EEE y Reino Unido)</h2>
+      <p>
+        Si utilizas la aplicación desde el Espacio Económico Europeo (EEE), Reino Unido o Suiza, Ballateca solicita tu
+        consentimiento mediante la plataforma oficial de Google (UMP) antes de mostrar anuncios personalizados.
+        Puedes elegir anuncios no personalizados o cambiar tu preferencia en cualquier momento desde el menú
+        <strong>⋮ &rarr; Privacidad de anuncios</strong> dentro de la app, o gestionando el ID de publicidad en los
+        ajustes de Android.
+      </p>
+
+      <h2>5. Privacidad de menores</h2>
+      <p>
+        <strong>Ballateca</strong> no está dirigida específicamente a menores de 13 años y no recopila deliberadamente
+        información personal identificable de menores. Si eres padre, madre o tutor y crees que un menor ha facilitado
+        datos personales, contáctanos para atender tu solicitud.
+      </p>
+
+      <h2>6. Cambios en esta política</h2>
+      <p>
+        Podemos actualizar esta Política de Privacidad periódicamente. Cualquier cambio se publicará en esta misma página
+        con su fecha de actualización correspondiente.
+      </p>
+
+      <h2>7. Contacto</h2>
+      <div class="notice">
+        Si tienes cualquier duda sobre esta Política de Privacidad, escríbenos a:
+        <strong>germanets.lopeses@gmail.com</strong>
+      </div>
+    </main>
+
+    <!-- CATALÀ -->
+    <main id="lang-ca" class="hidden">
+      <h2>Política de Privacitat</h2>
+      <p class="meta">Darrera actualització: desembre de 2026</p>
+
+      <p>
+        Aquesta Política de Privacitat explica com l'aplicació mòbil <strong>Ballateca</strong>
+        (<code>com.bailalab.app</code>) tracta la informació de l'usuari. Respectem la teva privacitat:
+        els teus vídeos de ball, captures, talls i anotacions es desen exclusivament al teu dispositiu
+        i mai no es pugen a servidors propis.
+      </p>
+
+      <h2>1. Dades emmagatzemades localment al teu dispositiu</h2>
+      <p>
+        <strong>Ballateca</strong> funciona de manera local (offline-first) i no requereix cap compte ni registre.
+        Tota la biblioteca es desa a l'emmagatzematge privat del telèfon:
+      </p>
+      <ul>
+        <li>Vídeos de classe afegits (còpia local o enllaç a la galeria) i la seva empremta MD5 local per evitar duplicats.</li>
+        <li>Metadades introduïdes per tu: títol, estil (Salsa o Bachata), lloc, professors, data, etiquetes, favorits i notes.</li>
+        <li>Talls d'estudi (marques d'inici i bucles) i captures de fotogrames («Fotos») enllaçades als teus vídeos.</li>
+        <li>Anàlisi local d'àudio per mostrar el pols musical i els BPM (fet íntegrament al telèfon, sense enviar àudio a internet).</li>
+      </ul>
+
+      <h2>2. Exportació, còpies de seguretat i fitxers .btec</h2>
+      <p>
+        Quan exportes una còpia o comparteixes una classe (en format <code>.btec</code> o només el vídeo),
+        l'acció es fa únicament a petició teva mitjançant el selector natiu d'Android o el menú de compartir del sistema
+        (WhatsApp, Google Drive, etc.). No tenim cap accés als fitxers que exportes o comparteixes.
+      </p>
+
+      <h2>3. Publicitat de tercers (Google AdMob)</h2>
+      <p>
+        Per mantenir l'app gratuïta, <strong>Ballateca</strong> mostra anuncis servits per <strong>Google AdMob</strong>
+        (Google LLC), que pot recollir dades tècniques (ID de publicitat d'Android, model de dispositiu, idioma,
+        ubicació aproximada via IP, interaccions amb anuncis i diagnòstics del SDK). Consulta la
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacitat de Google</a>.
+      </p>
+
+      <h2>4. Consentiment a Europa (RGPD / EEE i Regne Unit)</h2>
+      <p>
+        A l'Espai Econòmic Europeu (EEE), Regne Unit i Suïssa se sol·licita el teu consentiment mitjançant Google UMP
+        abans de mostrar anuncis personalitzats. Pots canviar la teva elecció en qualsevol moment a
+        <strong>⋮ &rarr; Privacidad de anuncios</strong> dins l'app o als ajustos d'Android.
+      </p>
+
+      <h2>5. Privacitat de menors</h2>
+      <p>
+        <strong>Ballateca</strong> no està adreçada específicament a menors de 13 anys ni recull deliberadament
+        dades personals de menors.
+      </p>
+
+      <h2>6. Canvis en aquesta política</h2>
+      <p>
+        Podem actualitzar aquesta política periòdicament; qualsevol canvi es publicarà en aquesta mateixa pàgina.
+      </p>
+
+      <h2>7. Contacte</h2>
+      <div class="notice">
+        Si tens dubtes sobre aquesta Política de Privacitat, escriu-nos a:
+        <strong>germanets.lopeses@gmail.com</strong>
+      </div>
+    </main>
+
+    <!-- ENGLISH -->
+    <main id="lang-en" class="hidden">
+      <h2>Privacy Policy</h2>
+      <p class="meta">Last updated: December 2026</p>
+
+      <p>
+        This Privacy Policy describes how the mobile application <strong>Ballateca</strong>
+        (<code>com.bailalab.app</code>) handles user information. We respect your privacy: your dance videos,
+        frame captures, practice cuts, and notes remain stored strictly on your device and are never uploaded
+        to our own servers.
+      </p>
+
+      <h2>1. Locally Stored Data</h2>
+      <p>
+        <strong>Ballateca</strong> works offline-first and does not require account creation or sign-in. Your
+        library is stored locally on your device:
+      </p>
+      <ul>
+        <li>Added dance class videos (local copy or gallery link) and their local MD5 fingerprint for duplicate prevention.</li>
+        <li>User-entered metadata: title, dance style (Salsa or Bachata), venue, instructors, date, tags, favorites, and notes.</li>
+        <li>Practice cuts (start bookmarks and A&rarr;B loops) and pause frame captures ("Photos") linked to your videos.</li>
+        <li>On-device audio beat/BPM analysis (processed 100% locally without transmitting audio over the network).</li>
+      </ul>
+
+      <h2>2. Backups, Exports &amp; .btec Packages</h2>
+      <p>
+        Exporting backups or sharing a class (as a <code>.btec</code> package or standalone video) happens solely
+        when you initiate it through Android's native file picker (Storage Access Framework) or system share sheet
+        (WhatsApp, Google Drive, etc.). We never access or collect your exported files.
+      </p>
+
+      <h2>3. Third-Party Advertising (Google AdMob)</h2>
+      <p>
+        To keep the app free, <strong>Ballateca</strong> displays ads provided by <strong>Google AdMob</strong>
+        (Google LLC). Google and its ad partners may collect and process technical information including:
+      </p>
+      <ul>
+        <li>Android Advertising ID.</li>
+        <li>Basic device details (model, OS version, language).</li>
+        <li>Approximate location derived from IP address and fraud-prevention signals.</li>
+        <li>Ad interaction metrics and SDK diagnostics.</li>
+      </ul>
+      <p>
+        Learn more in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> and
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from apps that use our services</a>.
+      </p>
+
+      <h2>4. European Consent (GDPR / EEA &amp; UK)</h2>
+      <p>
+        Users in the European Economic Area (EEA), the UK, and Switzerland are asked for consent via Google's
+        User Messaging Platform (UMP) before personalized ads are shown. You can update your preference anytime
+        from the app menu (<strong>⋮ &rarr; Ad Privacy</strong>) or in Android privacy settings.
+      </p>
+
+      <h2>5. Children's Privacy</h2>
+      <p>
+        <strong>Ballateca</strong> is not directed to children under 13 and does not knowingly collect personally
+        identifiable information from children.
+      </p>
+
+      <h2>6. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy periodically. Any update will be published on this page with its
+        updated date.
+      </p>
+
+      <h2>7. Contact</h2>
+      <div class="notice">
+        For any questions about this Privacy Policy, contact us at:
+        <strong>germanets.lopeses@gmail.com</strong>
+      </div>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Ballateca · ota70</span>
+      <span><a href="index.html">Inicio Ballateca</a> &middot; <a href="terms-of-service.html">Condiciones</a> &middot; <a href="../index.html">Todas las apps</a></span>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      ['es', 'ca', 'en'].forEach(function(code) {
+        document.getElementById('lang-' + code).classList.toggle('hidden', code !== lang);
+        document.getElementById('btn-' + code).classList.toggle('active', code === lang);
+      });
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>
